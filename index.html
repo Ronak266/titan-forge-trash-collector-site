@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171618">
+<title>Titan Forge — Mini Garbage Collector</title>
+<meta name="description" content="A Silver Oaks PBL project adapting a four-wheel robotics chassis to collect small pieces of dry litter.">
+<script type="importmap">{"imports":{"three":"./assets/three.module.js"}}</script>
+<style>
+:root{color-scheme:dark;--paper:#f0e9dc;--ink:#171618;--red:#ff5756;--line:#ffffff30;--muted:#c1b7ae;--gutter:clamp(20px,5vw,88px);--head:"Bahnschrift","Arial Narrow",sans-serif;--body:"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.55 var(--body)}img{display:block;max-width:100%}button,select,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}a{color:inherit}a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ef815e;outline-offset:4px}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--head);line-height:1.02;letter-spacing:-.045em}h2{font-size:clamp(2.6rem,6vw,6.4rem)}h3{font-size:clamp(1.45rem,2.5vw,2.4rem)}p{max-width:64ch}.accent{color:var(--red)}[hidden]{display:none!important}.skip{position:fixed;z-index:700;left:15px;top:10px;background:var(--paper);color:var(--ink);padding:12px;transform:translateY(-160%)}.skip:focus{transform:none}.progress{position:fixed;top:0;left:0;z-index:150;width:0;height:3px;background:var(--red)}
+.site-head{display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:50;background:#171618f5;border-bottom:1px solid var(--line);padding:12px var(--gutter);min-height:70px}.brand{text-decoration:none;font:bold 1.2rem var(--head);letter-spacing:.1em;white-space:nowrap}.brand-mark{display:inline-block;width:14px;height:14px;border:3px solid var(--red);rotate:45deg;margin-right:14px}.site-head nav{display:flex;align-items:center;gap:clamp(15px,3vw,46px)}.site-head nav a{text-decoration:none;color:var(--muted)}.site-head nav a:hover{color:var(--paper)}.menu-toggle{display:none}.pill,.outline,.menu-toggle,.close-dialog{border:1px solid currentColor;background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;text-decoration:none;font-weight:600}.primary{background:var(--red);border-color:var(--red);color:#171618}.pill:hover,.outline:hover,.menu-toggle:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}.under-link{text-underline-offset:.22em;background:none;border:0;padding:0;color:inherit;text-decoration:underline}.hero{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);align-items:center;gap:2vw;padding:clamp(52px,8vw,125px) var(--gutter);min-height:min(850px,calc(100svh - 70px));isolation:isolate}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 82% 45%,#7a282d70,transparent 53%),repeating-linear-gradient(90deg,transparent 0 123px,#ffffff08 124px 125px);z-index:-1}.eyebrow,.section-kicker,.section-marker,.lab-top,.media-note{font-weight:700;font-size:.88rem;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(3.5rem,7.25vw,9rem);line-height:.88;letter-spacing:-.075em;margin:24px 0}.hero h1 span{display:block;color:var(--red)}.hero p:not(.eyebrow){font-size:1.13rem;color:var(--muted);max-width:38ch}.hero-actions,.demo-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.hero-visual{position:relative;overflow:hidden;border:1px solid var(--line);background:#321b20;align-self:center}.hero-visual img{width:100%;aspect-ratio:1.22;object-fit:cover;object-position:53% center;transform:scale(var(--hero-scale,1.015));transition:transform .12s linear}.hero-visual figcaption{position:absolute;bottom:0;left:0;background:#171618;padding:10px 14px}.hero-copy{animation:enter .75s ease-out both}@keyframes enter{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.section,.lab,footer{padding:clamp(55px,8vw,122px) var(--gutter)}.section-marker,.lab-top{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:13px;margin-bottom:clamp(28px,5vw,66px)}.section h2{margin-bottom:30px}.paper{background:var(--paper);color:var(--ink);--red:#ac2334;--line:#17161837}.paper .pill:hover,.paper .outline:hover{background:var(--ink);color:var(--paper)}.mission-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:start;gap:clamp(24px,6vw,100px)}.mission-grid p{font-size:clamp(1.05rem,1.7vw,1.55rem)}.field-record{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}.field-record p{font-size:1rem;margin-top:9px}.lab{background:radial-gradient(ellipse at 50% 40%,#57292b,#1c171a 68%)}.lab-top{margin-bottom:20px}.lab-scene{position:relative;border:1px solid var(--line)}#robot-canvas{height:clamp(300px,52vw,620px);position:relative;overflow:hidden}#robot-canvas canvas{display:block;touch-action:pan-y}#robot-canvas .canvas-fallback{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 56%}#robot-canvas.webgl-ready .canvas-fallback{display:none}#robot-canvas:not(.webgl-ready) canvas{visibility:hidden}.model-label{position:absolute;bottom:16px;left:16px;pointer-events:none;display:grid;gap:4px;background:#171618e8;padding:10px 12px}.model-label span{font-family:var(--head);font-weight:700}.lab-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:18px}.lab-bottom .demo-controls{margin:0;justify-content:flex-end}.component-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.component{color:inherit;background:transparent;border:0;padding:14px;display:grid;gap:5px;grid-template-columns:1fr auto;text-align:left}.component+.component{border-left:1px solid var(--line)}.component small{color:var(--muted);grid-row:2;grid-column:1/-1}.component .plus{grid-column:2;grid-row:1}.component.active{background:#ffffff14}.component:hover{background:#ffffff24}
+.project-grid,.crew-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,44px)}.project-art{display:block;position:relative;overflow:hidden;background:#252126;aspect-ratio:1.2;border:1px solid var(--line)}.project-art img,.project-art svg{width:100%;height:100%;object-fit:cover;transition:transform .35s}.project-art:hover img,.project-art:hover svg{transform:scale(1.06)}.project-art svg{padding:10px}.art-tag,.hover-disc{position:absolute;bottom:8px;left:8px;background:#171618;padding:4px 10px}.hover-disc{opacity:0}.project-art:hover .hover-disc,.project-art:focus-visible .hover-disc{opacity:1}.project-info{display:grid;gap:8px;margin-top:17px}.project-info p,.journey-title p,.crew-intro p{margin-bottom:12px}.works-end{margin-top:28px}.works-end>span{display:none}.circuit{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:repeating-linear-gradient(0deg,transparent 0 30px,#ea626331 31px 32px),repeating-linear-gradient(90deg,#292022 0 30px,#ea626331 31px 32px)}.chip{display:block;background:#161416;border:1px solid #ef7776;font:bold 2rem var(--head);padding:10px 18px;margin-bottom:7px}.journey-title{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}.journey-layout{display:grid;grid-template-columns:minmax(200px,.75fr) minmax(0,1.25fr);border:1px solid var(--line)}.stage-tabs{display:flex;flex-direction:column}.stage-tab{padding:16px;min-height:54px;text-align:left;display:flex;align-items:center;gap:14px;background:none;color:inherit;border:0;border-bottom:1px solid var(--line)}.stage-tab:last-child{border-bottom:0}.stage-tab[aria-selected=true]{background:var(--ink);color:var(--paper)}.stage-index{font-family:var(--head);font-weight:700}.stage-panel{padding:clamp(18px,4vw,55px);border-left:1px solid var(--line)}.stage-panel h3{margin:12px 0}.crew{background:#2a1f22}.crew-intro{margin-bottom:32px}.crew-grid article{border-top:1px solid var(--line);padding:16px 0}.team-photo-placeholder{min-height:160px;display:grid;place-content:center;text-align:center;background:#181619;margin-bottom:15px}.team-photo-placeholder span{font:bold 5.4rem var(--head);color:#e47e7d}.team-photo-placeholder small{color:var(--muted)}.faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:25px}.faq-grid details{border-bottom:1px solid var(--line);padding:14px 0}.faq-grid summary{cursor:pointer;font-weight:650}.faq-grid summary span{display:none}.faq-grid details p,.faq-grid details button{margin-top:12px}
+footer{background:#51272e;border-top:1px solid var(--line)}.footer-top{display:flex;justify-content:space-between;align-items:end;gap:30px}.footer-top>div{display:grid;justify-items:start;gap:15px}.footer-meta{display:flex;flex-wrap:wrap;gap:12px 35px;margin-top:35px;padding-top:20px;border-top:1px solid var(--line)}.footer-word{display:none}
+dialog{max-height:90dvh;width:min(820px,calc(100vw - 24px));padding:clamp(16px,4vw,36px);border:1px solid #b19a90;background:#221d20;color:var(--paper)}dialog::backdrop{background:#130c10cc}.journal-header,.journal-toolbar{display:flex;justify-content:space-between;align-items:start;gap:15px}.journal-header h2{font-size:clamp(2rem,5vw,4rem)}.journal-intro,.journal-toolbar{margin-top:18px}.journal-toolbar{flex-wrap:wrap}.journal-toolbar>div{display:flex;flex-wrap:wrap;gap:8px}#journal-fields{display:grid;gap:14px;margin:18px 0}#journal label{display:grid;gap:6px;font-weight:600}#journal textarea,#journal select{background:#151315;color:inherit;border:1px solid #9c8e88;padding:8px}#journal textarea{width:100%;min-height:85px;resize:vertical}#evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:10px 0;overflow-wrap:anywhere}#evidence-grid img{width:100%;height:110px;object-fit:cover}#save-status{margin-top:14px}#toast{display:none;position:fixed;z-index:300;bottom:60px;left:16px;background:var(--paper);color:var(--ink);padding:10px 16px}#toast.visible{display:block}#motion-toggle{position:fixed;z-index:40;bottom:14px;right:14px;background:#171618;color:var(--paper);border:1px solid #aa9994;min-height:40px;padding:5px 13px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:35px;min-height:auto}.hero-visual img{aspect-ratio:1.65}.site-head nav{gap:14px}.lab-bottom{display:block}.lab-bottom .demo-controls{justify-content:start;margin-top:14px}.component-list{grid-template-columns:repeat(2,minmax(0,1fr))}.component:nth-child(3){border-left:0}.component:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:620px){.menu-toggle{display:inline-flex;margin-left:auto}.site-head nav{display:none;position:absolute;inset:100% 0 auto;background:#171618;padding:16px var(--gutter);border-bottom:1px solid var(--line)}.site-head nav.open{display:grid}.site-head nav a{padding:7px 0}.site-head nav button{justify-self:start}.mission-grid,.project-grid,.journey-layout,.faq-grid{grid-template-columns:1fr}.stage-panel{border-left:0;border-top:1px solid var(--line)}.journey-title,.footer-top{display:block}.footer-top>div{margin-top:20px}.crew-grid{gap:8px}.team-photo-placeholder{min-height:105px}.team-photo-placeholder span{font-size:3rem}.team-photo-placeholder small{font-size:.7rem}.crew-grid h3{font-size:1.15rem}.crew-grid p{font-size:.83rem}.model-label{font-size:.8rem;left:7px;bottom:7px}.section-marker,.lab-top{letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-copy{animation:none}.hero-visual img,.project-art :is(img,svg){transition:none}}html[data-motion=off]{scroll-behavior:auto}html[data-motion=off] .hero-copy{animation:none}html[data-motion=off] .hero-visual img{transform:none}
+@media print{body:has(#journal[open])>*:not(#journal){display:none!important}#journal[open]{position:static;margin:0;width:100%;max-width:none;max-height:none;color:#000;background:#fff;border:0}#journal[open] textarea{color:#000;background:#fff;border-color:#999}#journal[open] button,#journal[open] input[type=file]{display:none}#journal[open]::backdrop{display:none}}
+
+.chess-sequence{position:relative;min-height:158svh}
+.chess-sequence .hero{position:sticky;top:70px;min-height:calc(100svh - 70px);grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(25px,4vw,66px);padding-block:clamp(25px,5vh,65px)}
+.chess-card{min-width:0;border:1px solid #d975684d;background:#211619}
+.chess-display{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#722f37 0,#3d2029 35%,#23191e 66%,#181417 100%)}
+.chess-display canvas{display:block;width:100%;height:auto;aspect-ratio:1.5}
+.chess-legend{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #d9756838;background:#161316;font-size:.82rem;align-items:center}
+.chess-legend strong{font-family:var(--head);letter-spacing:.09em;text-transform:uppercase}
+.chess-legend span{font-variant-numeric:tabular-nums;color:#e99481}
+.chess-caption{min-height:79px;display:grid;align-content:center;gap:4px;padding:13px 16px;border-top:1px solid #d9756838;background:#22191c}
+.chess-caption strong{color:#ffd6b8;font-family:var(--head);font-size:1.14rem}.chess-caption span{font-size:.94rem;color:var(--muted)}
+.chess-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;border-top:1px solid #d9756838}
+.chess-controls button{min-height:45px;padding:6px 10px;background:transparent;color:var(--paper);border:0;border-left:1px solid #d9756838}
+.chess-controls button:first-child{border-left:0}
+.chess-controls button:hover,.chess-controls button[aria-pressed=true]{background:#512b33;color:#ffddd2}
+.chess-controls button:focus-visible{outline-offset:-3px}
+.chess-controls.replay-hidden{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chess-card figcaption{padding:7px 16px;color:#e1beb4;background:#161316;font-size:.82rem}
+html[data-motion=off] .chess-sequence{min-height:0}html[data-motion=off] .chess-sequence .hero{position:relative;top:auto}
+@media(max-width:850px),(max-height:700px){.chess-sequence{min-height:0}.chess-sequence .hero{position:relative;top:auto}}
+@media(max-width:850px){.chess-sequence .hero{grid-template-columns:1fr;gap:28px;min-height:auto}}
+@media(max-width:430px){.chess-controls button{padding-inline:4px;font-size:.86rem}.chess-caption{min-height:95px}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#mission">Skip to project</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"></span><span data-edit-key="pbl-titan-wordmark">TITAN FORGE</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">Menu</button>
+  <nav id="site-nav" aria-label="Main navigation">
+    <a href="#mission" data-edit-key="pbl-0015">Purpose</a>
+    <a href="#machine" data-edit-key="pbl-0014">Machine</a>
+    <a href="#journey" data-edit-key="pbl-0016">Process</a>
+    <a href="#crew" data-edit-key="pbl-titan-team-nav">Team</a>
+    <button class="pill journal-open" type="button">Field journal</button>
+  </nav>
+</header>
+<main>
+<div class="chess-sequence" id="home">
+<section class="hero" aria-labelledby="project-title">
+  <div class="hero-copy">
+    <p class="eyebrow" data-edit-key="pbl-0022">Silver Oaks · Hyderabad</p>
+    <h1 id="project-title" data-edit-key="pbl-forge-title">Mini Garbage <span>Collector</span></h1>
+    <p data-edit-key="pbl-forge-brief">A four-wheel robot with a lifting arm and gripper, repurposed to pick up dry litter in shared spaces.</p>
+    <div class="hero-actions">
+      <a class="pill primary" href="#model-stage">Try the 3D demo</a>
+      <a class="pill" href="#mission">See the fieldwork</a>
+    </div>
+  </div>
+
+  <figure class="chess-card" aria-labelledby="chess-name">
+    <div class="chess-legend"><strong id="chess-name">The opening move</strong><span id="chess-square" aria-hidden="true">D2</span></div>
+    <div class="chess-display"><canvas id="forge-chess" width="960" height="640" role="img" aria-label="An animated chess pawn crosses the board and promotes to a queen">An illustration of a chess pawn moving across a board and promoting to a queen.</canvas></div>
+    <div class="chess-caption"><strong id="chess-stage">Observe the board</strong><span id="chess-note">We walked through Vaishali Enclave and recorded the litter we saw.</span></div>
+    <div class="chess-controls" aria-label="Chess animation stages">
+      <button type="button" data-chess-stage="0" aria-pressed="true">Observe</button>
+      <button type="button" data-chess-stage="1" aria-pressed="false">Adapt</button>
+      <button type="button" data-chess-stage="2" aria-pressed="false">Test</button>
+      <button type="button" id="chess-replay">Replay</button>
+    </div>
+    <figcaption>Scroll or choose a stage to move the pawn.</figcaption>
+  </figure>
+</section>
+</div>
+<section class="section paper" id="mission">
+  <div class="section-marker"><span>Purpose</span><span>Waste management PBL</span></div>
+  <div class="mission-grid">
+    <h2 data-edit-key="pbl-forge-mission">From the arena to <span class="accent">shared spaces.</span></h2>
+    <div>
+      <p data-edit-key="pbl-0045">We’re adapting our four-wheel NRL robot to pick up small pieces of dry litter. Our fieldwork helped us decide what kinds of litter to design for.</p>
+      <div class="field-record">
+        <h3 data-edit-key="pbl-fieldwork-title">Vaishali Enclave</h3>
+        <p data-edit-key="pbl-fieldwork-date">28 November · Madeenaguda, Hafeezpet</p>
+        <p data-edit-key="pbl-fieldwork-observation">Along the unpaved roadside, we saw plastic covers and bottles, paper and other recyclables, dry leaves piled for burning, and animal waste.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="lab dark" id="model-stage"><div class="lab-top"><span data-edit-key="pbl-0071">( The machine in motion )</span><span data-edit-key="pbl-0072">Interactive concept · drag to rotate</span></div><div class="lab-scene"><div id="robot-canvas"><img class="canvas-fallback" src="./assets/trash-collector-concept.png" alt="Mini Garbage Collector robot design reference"></div><div class="model-label"><span data-edit-key="pbl-0073">SAME CHASSIS.<br>CLEANER PURPOSE.</span><small data-edit-key="pbl-0074">Interactive concept model · drag to rotate</small></div></div><div class="lab-bottom"><p id="scene-status" aria-live="polite" data-edit-key="pbl-0075">Explore the trash-collection concept. Play the cycle to see paper picked up and placed in the collection tray.</p><div class="demo-controls"><button class="pill" id="play-demo">Play collection cycle</button><button class="pill" id="explode" aria-pressed="false">Exploded view</button><button class="pill" id="robot-awaken" aria-busy="false">Awaken the robot</button><button class="pill" id="robot-spin">Orbit model</button></div></div><div class="component-list"><button class="component active" data-part="drive"><b data-edit-key="pbl-0088">Four-wheel drive</b><small data-edit-key="pbl-0089">Four DC motors form the mobile base.</small><span class="plus" data-edit-key="pbl-0090">−</span></button><button class="component" data-part="brain"><b data-edit-key="pbl-0091">ESP32-S3 control</b><small data-edit-key="pbl-0092">Hexa Commander coordinates the hardware.</small><span class="plus" data-edit-key="pbl-0093">＋</span></button><button class="component" data-part="arm"><b data-edit-key="pbl-0094">Lift + grip</b><small data-edit-key="pbl-0095">Separate servos move the arm and gripper.</small><span class="plus" data-edit-key="pbl-0096">＋</span></button><button class="component" data-part="chassis"><b data-edit-key="pbl-0097">The reused platform</b><small data-edit-key="pbl-0098">NRL foundations, adapted for the PBL prototype.</small><span class="plus" data-edit-key="pbl-0099">＋</span></button></div></section>
+<section class="works section dark" id="machine"><div class="section-marker"><span class="spread-word" data-spread data-edit-key="pbl-0046">Machine</span><span data-edit-key="pbl-0047">One platform. New possibilities.</span></div><h2 data-lines data-edit-key="pbl-0048">Built to move.<br><span class="accent" data-edit-key="pbl-0049">Adapted to collect.</span></h2><div class="project-grid">
+<article class="project project-base"><a class="work-link project-art" href="#model-stage" aria-label="Explore the four-wheel robot" data-edit-key="pbl-0050"><img src="./assets/trash-collector-concept.png" alt="Earlier visual reference of the Mini Garbage Collector chassis, wheels and electronics" loading="lazy"><span class="hover-disc cursor-work" data-edit-key="pbl-0051">Explore</span></a><div class="project-info"><h3 data-edit-key="pbl-0052">THE FOUNDATION</h3><p data-edit-key="pbl-0053">Four wheels. A chassis repurposed for litter collection.</p><a class="under-link" href="#model-stage" data-edit-key="pbl-0054">Explore the base</a></div></article>
+<article class="project project-grip"><a class="work-link project-art gripper-art" href="#model-stage" aria-label="Explore the lifting arm and gripper" data-edit-key="pbl-0055"><svg viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="chrome" x1="0" x2="1"><stop stop-color="#373737"/><stop offset=".4" stop-color="#eee"/><stop offset=".55" stop-color="#777"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#555"/></lineargradient></defs><g class="grip-svg"><path d="M260 575V300h80v275" fill="url(#chrome)"/><circle cx="300" cy="300" r="62" fill="#171717" stroke="#aaa" stroke-width="10"/><circle cx="300" cy="300" r="26" fill="url(#chrome)"/><g class="jaw jaw-left"><path d="M265 280L175 205 155 85 205 60 235 170 292 230Z" fill="url(#chrome)" stroke="#333" stroke-width="2"/><path d="M158 85l-10-35 45-10 12 20" fill="#222"/></g><g class="jaw jaw-right"><path d="M335 280L425 205 445 85 395 60 365 170 308 230Z" fill="url(#chrome)" stroke="#333" stroke-width="2"/><path d="M442 85l10-35-45-10-12 20" fill="#222"/></g></g></svg><span class="art-tag" data-edit-key="pbl-0056">Lift. Grip. Release.</span><span class="hover-disc cursor-work" data-edit-key="pbl-0057">Explore</span></a><div class="project-info"><h3 data-edit-key="pbl-0058">A LITTLE REACH</h3><p data-edit-key="pbl-0059">Two servo motions. One collection idea.</p><a class="under-link" href="#model-stage" data-edit-key="pbl-0060">Explore the mechanism</a></div></article>
+<article class="project project-brain"><a class="work-link project-art brain-art" href="#model-stage" aria-label="Explore ESP32-S3 control" data-edit-key="pbl-0061"><div class="circuit" aria-hidden="true"><span class="chip" data-edit-key="pbl-0062">ESP32<br><small data-edit-key="pbl-0063">S3</small></span><i></i><i></i><i></i><i></i><b data-edit-key="pbl-0064">HEXA COMMANDER</b></div><span class="hover-disc cursor-work" data-edit-key="pbl-0065">Explore</span></a><div class="project-info"><h3 data-edit-key="pbl-0066">THE THINKING PART</h3><p data-edit-key="pbl-0067">ESP32-S3. Coordinating movement.</p><a class="under-link" href="#model-stage" data-edit-key="pbl-0068">Explore the electronics</a></div></article></div>
+<div class="works-end"><a class="pill" href="#model-stage" data-edit-key="pbl-0069">Meet the machine <i class="circle-mark" aria-hidden="true"></i></a><span data-edit-key="pbl-0070">Design · build · test · repeat</span></div></section>
+<section class="journey section paper" id="journey"><div class="section-marker"><span class="spread-word" data-spread data-edit-key="pbl-0107">Process</span><span data-edit-key="pbl-0108">( Our PBL journey )</span></div><div class="journey-title"><h2 data-lines data-edit-key="pbl-0109">Good ideas.<br><span class="accent" data-edit-key="pbl-0110">Real work.</span></h2><p data-edit-key="pbl-0111">Five stages. Every decision documented.<br>From the first question to the final reflection.</p></div><div class="journey-layout"><div class="stage-tabs" role="tablist" aria-label="PBL stages" aria-orientation="vertical"></div><article id="stage-panel" class="stage-panel" role="tabpanel" tabindex="0"></article></div></section>
+<section class="crew section" id="crew"><div class="section-marker"><span class="spread-word" data-spread data-edit-key="pbl-titan-team-heading">Team</span><span data-edit-key="pbl-titan-team-caption">( Titan Forge · Trash collection )</span></div><div class="crew-intro"><h2 data-lines data-edit-key="pbl-titan-team-title">Three minds.<br><span class="accent">Cleaner spaces.</span></h2><p data-edit-key="pbl-titan-team-intro">Ronak, Avyukth and Nikshit.<br>Building a practical small-litter collection prototype.</p></div><div class="crew-grid titan-team-three"><article data-team-member="ronak"><div class="team-photo-placeholder" aria-label="Photo placeholder for Ronak"><span aria-hidden="true">R</span><small>Photo to be added</small></div><h3 data-edit-key="pbl-titan-team-ronak">Ronak</h3><p data-edit-key="pbl-titan-team-ronak-caption">Titan Forge · Team member</p></article><article data-team-member="avyukth"><div class="team-photo-placeholder" aria-label="Photo placeholder for Avyukth"><span aria-hidden="true">A</span><small>Photo to be added</small></div><h3 data-edit-key="pbl-titan-team-avyukth">Avyukth</h3><p data-edit-key="pbl-titan-team-avyukth-caption">Titan Forge · Team member</p></article><article data-team-member="nikshit"><div class="team-photo-placeholder" aria-label="Photo placeholder for Nikshit"><span aria-hidden="true">N</span><small>Photo to be added</small></div><h3 data-edit-key="pbl-titan-team-nikshit">Nikshit</h3><p data-edit-key="pbl-titan-team-nikshit-caption">Titan Forge · Team member</p></article></div></section>
+<section class="faq section paper"><div class="section-marker"><span class="spread-word" data-spread data-edit-key="pbl-0138">FAQs</span><span data-edit-key="pbl-0139">( Questions about the project )</span></div><div class="faq-grid"><p data-edit-key="pbl-0140">Project questions</p><div><details><summary data-edit-key="pbl-0141">What does the Mini Garbage Collector do?<span data-edit-key="pbl-0142">＋</span></summary><p data-edit-key="pbl-0143">It explores collecting small pieces of dry litter using a mobile robot, lifting arm and gripper. Its performance will be evaluated through prototype tests.</p></details><details><summary data-edit-key="pbl-0144">Is this the same NRL robot?<span data-edit-key="pbl-0145">＋</span></summary><p data-edit-key="pbl-0146">Yes. We are reusing the NRL robot foundation: the four-wheel drive base, Hexa Commander ESP32-S3 controller and servo-operated arm and gripper.</p></details><details><summary data-edit-key="pbl-0147">Is the 3D demonstration real robot footage?<span data-edit-key="pbl-0148">＋</span></summary><p data-edit-key="pbl-0149">The 3D model, animated collection cycle and cinematic images are concept visualizations. Real observations and test evidence belong in the field journal.</p></details><details><summary data-edit-key="pbl-0150">Where do we record our work?<span data-edit-key="pbl-0151">＋</span></summary><p data-edit-key="pbl-0152">The field journal has prompts for all five PBL stages. Add notes and project photos, export a backup, or print a stage to PDF.</p><button class="under-link journal-open">Open the journal</button></details></div></div></section>
+</main><footer class="dark"><div class="footer-top"><h2 data-lines data-edit-key="pbl-0153">Project <span class="accent" data-edit-key="pbl-0154">journal</span></h2><div><button class="pill journal-open">Document the journey <i class="circle-mark" aria-hidden="true"></i></button><a class="under-link" href="#home" data-edit-key="pbl-0155">Back to the beginning</a></div></div><div class="footer-meta"><span data-edit-key="pbl-0156">Titan Forge · Trash collection project</span><span data-edit-key="pbl-0157">Silver Oaks · Hyderabad</span><span data-edit-key="pbl-0158">PBL project</span></div></footer><dialog id="journal"><div class="journal-header"><div><span class="section-kicker">DESIGN THINKERS’ FIELD JOURNAL</span><h2>WORK IN PROGRESS.</h2></div><button class="close-dialog" aria-label="Close journal">×</button></div><p class="journal-intro">Capture your observations, decisions and evidence. Notes and photos save in this browser. Export a backup to keep a copy.</p><div class="journal-toolbar"><label>Stage<select id="journal-stage"></select></label><div><button class="outline" id="export-journal">Export backup</button><button class="outline" id="print-journal">Print / Save PDF</button></div></div><div id="journal-fields"></div><div class="evidence-upload"><label for="evidence">Add a project photo <span>JPG, PNG or WebP · up to 8 MB</span></label><input type="file" id="evidence" accept="image/jpeg,image/png,image/webp"><div id="evidence-grid"></div></div><p id="save-status" role="status">Ready for your project evidence.</p></dialog><button id="motion-toggle" aria-pressed="true" aria-label="Pause visual animations"><span aria-hidden="true" data-edit-key="pbl-0169">Ⅱ</span> Motion on</button><div id="toast" role="status"></div>
+<script src="./app.js"></script>
+<script>
+(() => {
+  const toggle = document.getElementById('motion-toggle');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let enabled = !preference.matches;
+  let queued = false;
+  const lab = document.getElementById('model-stage');
+  function paint() {
+    queued = false;
+    const bounds = lab.getBoundingClientRect();
+    if (enabled && bounds.bottom > 0 && bounds.top < innerHeight) {
+      const progress = (innerHeight - bounds.top) / (innerHeight + bounds.height);
+      window.dispatchEvent(new CustomEvent('model-scroll', {detail: progress}));
+    }
+  }
+  function setMotion(value) {
+    enabled = value;
+    document.documentElement.dataset.motion = enabled ? 'on' : 'off';
+    toggle.setAttribute('aria-pressed', String(enabled));
+    toggle.textContent = enabled ? 'Motion on' : 'Motion off';
+    syncEffects();
+    window.dispatchEvent(new CustomEvent('forge-motion', {detail: enabled}));
+    paint();
+  }
+  function syncEffects() {
+    for (const id of ['robot-awaken', 'robot-spin']) {
+      const button = document.getElementById(id);
+      button.hidden = !enabled;
+    }
+  }
+  window.addEventListener('robot-unavailable', () => {
+    for (const id of ['robot-awaken', 'robot-spin']) document.getElementById(id).disabled = true;
+  });
+  toggle.addEventListener('click', () => setMotion(!enabled));
+  preference.addEventListener('change', event => setMotion(!event.matches));
+  window.addEventListener('scroll', () => {
+    if (!enabled || queued) return;
+    queued = true;
+    requestAnimationFrame(paint);
+  }, {passive: true});
+  const menu = document.querySelector('.menu-toggle');
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      menu.click();
+      menu.focus();
+    }
+  });
+  setMotion(enabled);
+})();
+</script>
+<script>
+(() => {
+  const canvas = document.getElementById('forge-chess');
+  const ctx = canvas.getContext('2d', {alpha: true});
+  if (!ctx) return;
+
+  const sequence = document.querySelector('.chess-sequence');
+  const steps = Array.from(document.querySelectorAll('[data-chess-stage]'));
+  const replay = document.getElementById('chess-replay');
+  const title = document.getElementById('chess-stage');
+  const note = document.getElementById('chess-note');
+  const square = document.getElementById('chess-square');
+  const chapter = [
+    {at: 0, title: 'Observe the board', note: 'We walked through Vaishali Enclave and recorded the litter we saw.'},
+    {at: .48, title: 'Adapt the chassis', note: 'We reused the drive base and gave the arm and gripper a new job.'},
+    {at: 1, title: 'Test the collection cycle', note: 'We use the 3D demo to explain the pickup and deposit cycle.'},
+  ];
+  const pawn = [[0,.44],[.08,.49],[.18,.48],[.26,.37],[.36,.3],[.68,.23],[.90,.17],[1.02,.26],[1.13,.25],[1.18,.16],[1.28,.25],[1.43,.29],[1.57,.19],[1.63,0]];
+  const queen = [[0,.5],[.10,.54],[.22,.50],[.34,.39],[.52,.3],[.93,.21],[1.30,.17],[1.40,.32],[1.49,.32],[1.56,.21],[1.68,.25],[1.84,.32],[1.97,.39],[2.03,.37]];
+  const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const ease = t => t * t * (3 - 2 * t);
+  let position = 0;
+  let from = 0;
+  let until = 0;
+  let started = 0;
+  let duration = 0;
+  let frame = 0;
+  const stickyHero = sequence.querySelector('.hero');
+  let lastScroll = NaN;
+  let lastStage = -1;
+  let yaw = 0;
+
+  function project(x, row, z = 0) {
+    const across = x * Math.cos(yaw) - row * Math.sin(yaw);
+    const depth = x * Math.sin(yaw) + row * Math.cos(yaw);
+    const scale = 71 * (1 - depth * .045);
+    return [480 + across * scale, 410 - (depth * .335 + z) * scale, scale];
+  }
+
+  function surface(corners, fill, stroke) {
+    ctx.beginPath();
+    corners.forEach(([x, row, z], i) => {
+      const [sx, sy] = project(x, row, z);
+      if (i) ctx.lineTo(sx, sy);
+      else ctx.moveTo(sx, sy);
+    });
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+    }
+  }
+
+  function ellipse(x, y, rx, ry, fill) {
+    if (rx <= 0 || ry <= 0) return;
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+
+  function piece(x, row, outline, color, size = 1, lift = 0, opacity = 1, crown = false) {
+    const [baseX, baseY, base] = project(x, row);
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    ellipse(baseX + base * .11, baseY + base * .07, base * .55 * size, base * .21 * size, '#09060891');
+    const projected = outline.map(([z, radius]) => {
+      const [sx, sy, scale] = project(x, row, z * size + lift);
+      return [sx, sy, radius * size * scale];
+    });
+    const rate = base * size;
+    const metal = ctx.createLinearGradient(baseX - rate * .56, 0, baseX + rate * .56, 0);
+    color.forEach((stop, i) => metal.addColorStop([0,.21,.39,.61,.85,1][i], stop));
+    ctx.beginPath();
+    projected.forEach(([sx, sy, r], i) => {
+      if (i) ctx.lineTo(sx - r, sy);
+      else ctx.moveTo(sx - r, sy);
+    });
+    [...projected].reverse().forEach(([sx, sy, r]) => ctx.lineTo(sx + r, sy));
+    ctx.closePath();
+    ctx.fillStyle = metal;
+    ctx.fill();
+    ctx.lineWidth = Math.max(1, rate * .014);
+    ctx.strokeStyle = color[2];
+    ctx.stroke();
+    for (const i of [1, 3, 7]) {
+      const [sx, sy, radius] = projected[i];
+      ctx.beginPath();
+      ctx.ellipse(sx, sy, radius, radius * .24, 0, 0, Math.PI);
+      ctx.strokeStyle = color[3];
+      ctx.stroke();
+    }
+    if (crown) {
+      const [sx, sy, r] = projected.at(-1);
+      ctx.beginPath();
+      ctx.moveTo(sx - r, sy + 1);
+      ctx.lineTo(sx - r * 1.08, sy - rate * .20);
+      ctx.lineTo(sx - r * .55, sy - rate * .07);
+      ctx.lineTo(sx, sy - rate * .27);
+      ctx.lineTo(sx + r * .55, sy - rate * .07);
+      ctx.lineTo(sx + r * 1.08, sy - rate * .20);
+      ctx.lineTo(sx + r, sy + 1);
+      ctx.closePath();
+      ctx.fillStyle = metal;
+      ctx.fill();
+      ctx.strokeStyle = color[2];
+      ctx.stroke();
+      ellipse(sx, sy - rate * .32, rate * .07, rate * .07, color[2]);
+    }
+    ctx.restore();
+  }
+
+  function draw(p) {
+    ctx.setTransform(canvas.width / 960, 0, 0, canvas.height / 640, 0, 0);
+    ctx.clearRect(0, 0, 960, 640);
+    yaw = mix(-.49, -.73, ease(p));
+    const r = p < .48
+      ? mix(2, 4, ease(p / .48))
+      : mix(4, 8, ease((p - .48) / .52));
+    const heroRow = r - 4.5;
+    const rim = [[-4.14,-4.14], [4.14,-4.14], [4.14,4.14], [-4.14,4.14]];
+    surface([rim[0],rim[1],[...rim[1],-.32],[...rim[0],-.32]], '#261617', '#a25b503f');
+    surface([rim[1],rim[2],[...rim[2],-.32],[...rim[1],-.32]], '#180e15', '#a25b503f');
+    surface(rim, '#8c514d', '#e7927466');
+    for (let row = 7; row >= 0; row--) {
+      for (let file = 0; file < 8; file++) {
+        const x = file - 4;
+        const y = row - 4;
+        const active = file === 3 && row === Math.round(r) - 1;
+        const fill = active ? '#e08169' : (file + row) % 2 ? '#ae7064' : '#472a33';
+        surface([[x,y],[x+1,y],[x+1,y+1],[x,y+1]], fill, '#431a242f');
+      }
+    }
+    const copper = ['#511b29','#db735f','#ffcfa7','#a74042','#6c2030','#e19a79'];
+    const graphite = ['#1c121a','#714350','#a87978','#482634','#23131c','#553849'];
+    const cameo = [[-2.5,2.5],[1.5,2.5],[2.5,1.5],[-2.5,-2.5],[1.5,-1.5],[2.5,-2.5]];
+    const promotion = ease(clamp((p - .85) / .15));
+    const objects = cameo.map(([x,row]) => ({x,row,main:false}));
+    objects.push({x:-.5,row:heroRow,main:true});
+    const order = item => item.x * Math.sin(yaw) + item.row * Math.cos(yaw);
+    objects.sort((a,b) => order(b) - order(a));
+    for (const {x,row,main} of objects) {
+      if (!main) {
+        piece(x,row,pawn,graphite,.83);
+        continue;
+      }
+      const [sx, sy, scale] = project(x,row);
+      const highlight = ctx.createRadialGradient(sx,sy,0,sx,sy,scale*1.2);
+      highlight.addColorStop(0, '#ffd0a290');
+      highlight.addColorStop(1, '#ffc49700');
+      ellipse(sx,sy,scale*1.2,scale*.38,highlight);
+      if (promotion < 1) piece(x,row,pawn,copper,1.13,Math.sin(p * Math.PI * 4) ** 2 * .09,1-promotion);
+      if (promotion > 0) piece(x,row,queen,copper,1.13,.2*(1-promotion),promotion,true);
+    }
+    const label = 'D' + Math.round(r);
+    if (square.textContent !== label) square.textContent = label;
+    const index = p < .27 ? 0 : p < .76 ? 1 : 2;
+    if (index !== lastStage) {
+      const stage = chapter[index];
+      title.textContent = stage.title;
+      note.textContent = stage.note;
+      steps.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      lastStage = index;
+    }
+  }
+
+  function fit() {
+    const ratio = Math.min(devicePixelRatio || 1, 1.75);
+    const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
+    const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    draw(position);
+  }
+
+  function tick(now) {
+    if (!started) started = now;
+    const t = clamp((now - started) / duration);
+    position = mix(from, until, ease(t));
+    draw(position);
+    frame = t < 1 ? requestAnimationFrame(tick) : 0;
+  }
+
+  function moveTo(target, milliseconds) {
+    cancelAnimationFrame(frame);
+    if (document.documentElement.dataset.motion === 'off' || target === position) {
+      frame = 0;
+      position = target;
+      draw(position);
+      return;
+    }
+    from = position;
+    until = target;
+    started = 0;
+    duration = milliseconds;
+    frame = requestAnimationFrame(tick);
+  }
+
+  function scrollMotion() {
+    if (getComputedStyle(stickyHero).position !== 'sticky') return;
+    if (document.documentElement.dataset.motion === 'off' || scrollY === lastScroll) return;
+    lastScroll = scrollY;
+    const travel = sequence.offsetHeight - stickyHero.offsetHeight;
+    if (travel <= 0) return;
+    const progress = clamp((70 - sequence.getBoundingClientRect().top) / travel);
+    if (progress === position && !frame) return;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    position = progress;
+    draw(position);
+  }
+
+  steps.forEach((button, i) => button.addEventListener('click', () => moveTo(chapter[i].at, 700)));
+  replay.addEventListener('click', () => {
+    position = 0;
+    draw(position);
+    moveTo(1, 4250);
+  });
+  let scrollQueued = false;
+  window.addEventListener('scroll', () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      scrollQueued = false;
+      scrollMotion();
+    });
+  }, {passive:true});
+  function syncMotion() {
+    const enabled = document.documentElement.dataset.motion !== 'off';
+    replay.hidden = !enabled;
+    replay.parentElement.classList.toggle('replay-hidden', !enabled);
+    if (enabled) {
+      lastScroll = NaN;
+      scrollMotion();
+    } else {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (document.activeElement === replay) steps[lastStage]?.focus();
+    }
+  }
+  window.addEventListener('forge-motion', syncMotion);
+  new ResizeObserver(fit).observe(canvas);
+  fit();
+  syncMotion();
+})();
+</script>
+<script type="module" src="./scene.js"></script>
+</body></html>
