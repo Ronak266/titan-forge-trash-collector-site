@@ -91,6 +91,12 @@ body {background:var(--ink)}
   .robot-portrait {left:18%}
   .robot-hero::before {background:linear-gradient(90deg,#111210 0%,#111210cc 34%,#11121015 80%),linear-gradient(0deg,#111210 0%,transparent 30%)}
 }
+@media(min-width:621px) and (max-height:720px){
+  .robot-hero {min-height:calc(100svh - 70px);padding-block:clamp(29px,6vh,55px)}
+  .robot-hero h1 {font-size:clamp(3.4rem, min(8.4vw,15vh),8.1rem);margin:18px 0 21px}
+  .robot-lede {font-size:1rem}
+  .hero-actions {margin-top:18px}
+}
 @media(max-width:620px){
   .robot-hero {display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0}
   .robot-hero::before {display:none}
