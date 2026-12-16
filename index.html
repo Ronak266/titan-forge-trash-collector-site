@@ -47,6 +47,7 @@ html[data-motion=off] .chess-sequence{min-height:0}html[data-motion=off] .chess-
 <style>
 :root{--ink:#0b0a0b;--paper:#f2e6d7;--red:#ff6755}
 .site-head{background:#0b0a0bf0;backdrop-filter:blur(16px)}
+@media(min-width:851px){.site-head .menu-toggle{display:none}}
 .chess-sequence{min-height:285svh;background:#0b0a0b}
 .chess-sequence .hero{isolation:isolate;display:block;padding:0;height:calc(100svh - 70px);min-height:470px;overflow:hidden}
 .chess-sequence .hero:before{display:none}
@@ -59,10 +60,10 @@ html[data-motion=off] .chess-sequence{min-height:0}html[data-motion=off] .chess-
 .chess-sequence .hero p:not(.eyebrow){font-size:clamp(.98rem,1.35vw,1.23rem);color:#e3d5cc}
 .chess-sequence .chess-legend,.chess-sequence .chess-caption,.chess-sequence .chess-controls,.chess-sequence figcaption{position:absolute;z-index:2;margin:0;border:0;background:transparent;padding:0}
 .chess-sequence .chess-legend{top:clamp(22px,4vh,55px);right:var(--gutter);gap:20px;color:#efc8b4;font-size:.76rem}
-.chess-sequence .chess-caption{right:var(--gutter);bottom:clamp(76px,12vh,122px);left:auto;text-align:right;max-width:37ch}
+.chess-sequence .chess-caption{right:var(--gutter);bottom:clamp(115px,15vh,150px);left:auto;text-align:right;max-width:37ch}
 .chess-sequence .chess-caption strong{font-size:clamp(1.28rem,2.3vw,2.3rem);line-height:1;color:var(--paper);text-transform:none}
 .chess-sequence .chess-caption span{color:#d5b8ab}
-.chess-sequence .chess-controls{right:var(--gutter);bottom:clamp(22px,4vh,42px);width:auto;display:flex;flex-wrap:wrap;gap:5px}
+.chess-sequence .chess-controls{right:var(--gutter);bottom:clamp(65px,8vh,82px);width:auto;display:flex;flex-wrap:wrap;gap:5px}
 .chess-sequence .chess-controls button{border:1px solid #b27c6c60;background:#100a0dbb;min-height:42px;padding:5px 12px;color:#edd6c9}
 .chess-sequence .chess-controls button[aria-pressed=true]{background:#f1d9c3;color:#130d0e;border-color:#f1d9c3}
 .chess-sequence figcaption{left:var(--gutter);bottom:clamp(22px,4vh,42px);color:#e7cbbb;text-align:left}
@@ -75,8 +76,8 @@ footer a{color:#f2bbac;text-underline-offset:4px}
 .chess-sequence .hero h1{font-size:clamp(2.8rem,12vw,5.3rem);margin:.12em 0 .19em}
 .chess-sequence .hero p:not(.eyebrow){max-width:29ch}.chess-sequence .hero-actions{margin-top:12px}
 .chess-sequence .chess-legend,.chess-sequence figcaption{display:none}
-.chess-sequence .chess-caption{left:var(--gutter);right:var(--gutter);bottom:72px;text-align:left}
-.chess-sequence .chess-controls{left:var(--gutter);right:6px;bottom:16px}
+.chess-sequence .chess-caption{left:var(--gutter);right:var(--gutter);bottom:113px;text-align:left}
+.chess-sequence .chess-controls{left:var(--gutter);right:6px;bottom:58px}
 .chess-card:after{background:linear-gradient(180deg,#090809 0%,#0908099e 23%,transparent 52%,#090809 100%)}
 }
 html[data-motion=off] .chess-sequence{min-height:0}
