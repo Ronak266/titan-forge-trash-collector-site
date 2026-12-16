@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171618">
 <title>Titan Forge — Mini Garbage Collector</title>
-<meta name="description" content="A Silver Oaks PBL project adapting a four-wheel robotics chassis to collect small pieces of dry litter.">
+<meta name="description" content="Meet Titan Forge, a Silver Oaks PBL robot designed to pick up small pieces of dry litter and deposit them in an onboard tray.">
 <script type="importmap">{"imports":{"three":"./assets/three.module.js"}}</script>
 <style>
 :root{color-scheme:dark;--paper:#f0e9dc;--ink:#171618;--red:#ff5756;--line:#ffffff30;--muted:#c1b7ae;--gutter:clamp(20px,5vw,88px);--head:"Bahnschrift","Arial Narrow",sans-serif;--body:"Segoe UI",sans-serif}
@@ -20,69 +20,89 @@ dialog{max-height:90dvh;width:min(820px,calc(100vw - 24px));padding:clamp(16px,4
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-copy{animation:none}.hero-visual img,.project-art :is(img,svg){transition:none}}html[data-motion=off]{scroll-behavior:auto}html[data-motion=off] .hero-copy{animation:none}html[data-motion=off] .hero-visual img{transform:none}
 @media print{body:has(#journal[open])>*:not(#journal){display:none!important}#journal[open]{position:static;margin:0;width:100%;max-width:none;max-height:none;color:#000;background:#fff;border:0}#journal[open] textarea{color:#000;background:#fff;border-color:#999}#journal[open] button,#journal[open] input[type=file]{display:none}#journal[open]::backdrop{display:none}}
 
-.chess-sequence{position:relative;min-height:158svh}
-.chess-sequence .hero{position:sticky;top:70px;min-height:calc(100svh - 70px);grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(25px,4vw,66px);padding-block:clamp(25px,5vh,65px)}
-.chess-card{min-width:0;border:1px solid #d975684d;background:#211619}
-.chess-display{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#722f37 0,#3d2029 35%,#23191e 66%,#181417 100%)}
-.chess-display canvas{display:block;width:100%;height:auto;aspect-ratio:1.5}
-.chess-legend{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #d9756838;background:#161316;font-size:.82rem;align-items:center}
-.chess-legend strong{font-family:var(--head);letter-spacing:.09em;text-transform:uppercase}
-.chess-legend span{font-variant-numeric:tabular-nums;color:#e99481}
-.chess-caption{min-height:79px;display:grid;align-content:center;gap:4px;padding:13px 16px;border-top:1px solid #d9756838;background:#22191c}
-.chess-caption strong{color:#ffd6b8;font-family:var(--head);font-size:1.14rem}.chess-caption span{font-size:.94rem;color:var(--muted)}
-.chess-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;border-top:1px solid #d9756838}
-.chess-controls button{min-height:45px;padding:6px 10px;background:transparent;color:var(--paper);border:0;border-left:1px solid #d9756838}
-.chess-controls button:first-child{border-left:0}
-.chess-controls button:hover,.chess-controls button[aria-pressed=true]{background:#512b33;color:#ffddd2}
-.chess-controls button:focus-visible{outline-offset:-3px}
-.chess-controls.replay-hidden{grid-template-columns:repeat(3,minmax(0,1fr))}
-.chess-card figcaption{padding:7px 16px;color:#e1beb4;background:#161316;font-size:.82rem}
-html[data-motion=off] .chess-sequence{min-height:0}html[data-motion=off] .chess-sequence .hero{position:relative;top:auto}
-@media(max-width:850px),(max-height:700px){.chess-sequence{min-height:0}.chess-sequence .hero{position:relative;top:auto}}
-@media(max-width:850px){.chess-sequence .hero{grid-template-columns:1fr;gap:28px;min-height:auto}}
-@media(max-width:430px){.chess-controls button{padding-inline:4px;font-size:.86rem}.chess-caption{min-height:95px}}
-
 </style>
 
+
 <style>
-:root{--ink:#0b0a0b;--paper:#f2e6d7;--red:#ff6755}
-.site-head{background:#0b0a0bf0;backdrop-filter:blur(16px)}
-@media(min-width:851px){.site-head .menu-toggle{display:none}}
-.chess-sequence{min-height:285svh;background:#0b0a0b}
-.chess-sequence .hero{isolation:isolate;display:block;padding:0;height:calc(100svh - 70px);min-height:470px;overflow:hidden}
-.chess-sequence .hero:before{display:none}
-.chess-sequence .chess-card{border:0;box-shadow:none;position:absolute;inset:0;margin:0;display:block;background:#0b0a0b}
-.chess-sequence .chess-display{position:absolute;inset:0;aspect-ratio:auto;height:100%;border:0;background:#0b0a0b;overflow:hidden}
-.chess-sequence .chess-display canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.chess-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#090809 0%,#090809d4 14%,#0908092a 55%,transparent 77%),linear-gradient(0deg,#090809 0%,transparent 30%);z-index:1}
-.chess-sequence .hero-copy{position:absolute;z-index:2;top:45%;left:var(--gutter);transform:translateY(-50%);max-width:min(48vw,740px);animation:none}
-.chess-sequence .hero h1{font-size:clamp(3.8rem,8.1vw,10rem);line-height:.84;letter-spacing:-.08em;margin:.12em 0 .24em;text-wrap:balance}
-.chess-sequence .hero p:not(.eyebrow){font-size:clamp(.98rem,1.35vw,1.23rem);color:#e3d5cc}
-.chess-sequence .chess-legend,.chess-sequence .chess-caption,.chess-sequence .chess-controls,.chess-sequence figcaption{position:absolute;z-index:2;margin:0;border:0;background:transparent;padding:0}
-.chess-sequence .chess-legend{top:clamp(22px,4vh,55px);right:var(--gutter);gap:20px;color:#efc8b4;font-size:.76rem}
-.chess-sequence .chess-caption{right:var(--gutter);bottom:clamp(115px,15vh,150px);left:auto;text-align:right;max-width:37ch}
-.chess-sequence .chess-caption strong{font-size:clamp(1.28rem,2.3vw,2.3rem);line-height:1;color:var(--paper);text-transform:none}
-.chess-sequence .chess-caption span{color:#d5b8ab}
-.chess-sequence .chess-controls{right:var(--gutter);bottom:clamp(65px,8vh,82px);width:auto;display:flex;flex-wrap:wrap;gap:5px}
-.chess-sequence .chess-controls button{border:1px solid #b27c6c60;background:#100a0dbb;min-height:42px;padding:5px 12px;color:#edd6c9}
-.chess-sequence .chess-controls button[aria-pressed=true]{background:#f1d9c3;color:#130d0e;border-color:#f1d9c3}
-.chess-sequence figcaption{left:var(--gutter);bottom:clamp(22px,4vh,42px);color:#e7cbbb;text-align:left}
-.lab{background:radial-gradient(ellipse at 50% 45%,#612024,#100b0e 69%)}
-.works{background:#100d10}.crew{background:#170e13}
-footer a{color:#f2bbac;text-underline-offset:4px}
-@media(max-width:850px),(max-height:700px){.chess-sequence{min-height:245svh}.chess-sequence .hero{position:sticky;top:70px}}
-@media(max-width:640px){
-.chess-sequence .hero-copy{top:12%;left:var(--gutter);max-width:calc(100% - 2 * var(--gutter));transform:none}
-.chess-sequence .hero h1{font-size:clamp(2.8rem,12vw,5.3rem);margin:.12em 0 .19em}
-.chess-sequence .hero p:not(.eyebrow){max-width:29ch}.chess-sequence .hero-actions{margin-top:12px}
-.chess-sequence .chess-legend,.chess-sequence figcaption{display:none}
-.chess-sequence .chess-caption{left:var(--gutter);right:var(--gutter);bottom:113px;text-align:left}
-.chess-sequence .chess-controls{left:var(--gutter);right:6px;bottom:58px}
-.chess-card:after{background:linear-gradient(180deg,#090809 0%,#0908099e 23%,transparent 52%,#090809 100%)}
+:root {
+  --ink:#111210; --paper:#f4f0e4; --red:#d7f978; --line:#ffffff30;
+  --muted:#bfbbb0; --head:"Bahnschrift Condensed","Arial Narrow",Bahnschrift,sans-serif;
 }
-html[data-motion=off] .chess-sequence{min-height:0}
-html[data-motion=off] .chess-sequence .hero{position:relative;top:auto}
-@media(prefers-reduced-motion:reduce){.chess-sequence{min-height:0}.chess-sequence .hero{position:relative;top:auto}}
+body {background:var(--ink)}
+.paper {--red:#3e590f; --line:#202b1640}
+.progress {background:var(--red)}
+.site-head {background:#111210f5;backdrop-filter:blur(15px)}
+.brand {display:flex;align-items:center}
+@media(min-width:621px){.site-head .menu-toggle{display:none}}
+.site-head nav .journal-open {border-color:#c8e68890;color:#e1fba6}
+.primary {color:#161a11;background:#d7f978;border-color:#d7f978}
+.robot-hero {
+  position:relative; isolation:isolate; display:grid; align-items:center;
+  min-height:clamp(570px,calc(95svh - 70px),890px); overflow:hidden;
+  padding:clamp(55px,9vw,145px) var(--gutter);
+  background:#111210;
+}
+.robot-portrait {position:absolute; z-index:-2; inset:0 0 0 26%; margin:0}
+.robot-portrait img {width:100%; height:100%; object-fit:cover; object-position:55% 46%}
+.robot-portrait figcaption {
+  position:absolute; z-index:2; right:var(--gutter); bottom:24px;
+  padding:5px 10px; color:#f4f0e4; background:#141411d9; border:1px solid #ffffff35;
+  font:600 .72rem/1.5 ui-monospace,monospace; letter-spacing:.035em;
+}
+.robot-hero::before {
+  content:""; position:absolute; z-index:-1; inset:0; pointer-events:none;
+  background:linear-gradient(90deg,#111210 2%,#111210f2 24%,#111210b5 39%,#11121008 70%),
+             linear-gradient(0deg,#111210 0%,transparent 29%,transparent 88%,#11121060 100%);
+}
+.robot-hero-content {max-width:700px}
+.robot-hero .eyebrow {display:flex;align-items:center;gap:11px;color:#edf7cb;font-size:.79rem}
+.signal-dot {width:.55rem;height:.55rem;background:#d7f978;border-radius:50%;box-shadow:0 0 18px #d7f97868}
+.robot-hero h1 {
+  font-size:clamp(4rem,8.9vw,10rem); line-height:.84; letter-spacing:-.067em;
+  margin:25px 0 28px; text-shadow:0 3px 32px #0c0b0a70;
+}
+.robot-hero h1 span {color:var(--red)}
+.robot-lede {font-size:clamp(1.05rem,1.45vw,1.3rem);max-width:36ch;color:#e4e0d4}
+.hero-actions .pill {gap:17px;padding:11px 16px}
+.hero-actions .pill span {font-size:1.1rem}
+.hero-actions .pill:not(.primary) {background:#141411a8}
+.hero-actions .pill:not(.primary):hover {background:var(--paper)}
+.collection-cycle {padding:clamp(32px,5vw,70px) var(--gutter);background:#d7f978;color:#1a2112}
+.cycle-heading {display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:24px}
+.cycle-heading h2 {font-size:clamp(1.8rem,3.1vw,3.6rem)}
+.cycle-heading span {font:600 .76rem/1.4 ui-monospace,monospace}
+.cycle-steps {padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cycle-steps li {display:flex;align-items:start;gap:clamp(9px,2vw,28px);padding:20px 14px 8px 0;border-top:1px solid #1a211280}
+.cycle-steps li+li {padding-left:clamp(10px,2vw,28px);border-left:1px solid #1a211249}
+.cycle-steps h3 {font-size:clamp(1.35rem,2.4vw,2.6rem);margin:0 0 8px}
+.cycle-steps p {font-size:.94rem;max-width:35ch}
+.cycle-index {font:600 .78rem/2 ui-monospace,monospace;color:#34461b}
+.field-record {border-left:3px solid #526c24;padding-left:18px}
+.lab {background:radial-gradient(ellipse at 53% 40%,#382126,#141513 73%)}
+.lab h2 {margin-bottom:24px}
+.lab-scene {border-color:#e3ecba48}
+.demo-controls #play-demo {background:#d7f978;color:#161a11;border-color:#d7f978}
+.demo-controls #play-demo:hover {background:#e8ffad}
+.works,.crew,footer {background:#181a16}
+.works .project-art {border-color:#d7f97832}
+.crew .team-photo-placeholder {background:linear-gradient(145deg,#292f1e,#191b16 60%);color:#d7f978;border:1px solid #d7f97830}
+.crew .team-photo-placeholder span {font:bold clamp(2.5rem,7vw,7rem)/1 var(--head)}
+@media(max-width:900px){
+  .robot-portrait {left:18%}
+  .robot-hero::before {background:linear-gradient(90deg,#111210 0%,#111210cc 34%,#11121015 80%),linear-gradient(0deg,#111210 0%,transparent 30%)}
+}
+@media(max-width:620px){
+  .robot-hero {display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0}
+  .robot-hero::before {display:none}
+  .robot-portrait {position:relative;inset:auto;z-index:0;min-height:0;aspect-ratio:1.4}
+  .robot-portrait img {object-position:center 49%}
+  .robot-portrait figcaption {bottom:12px;font-size:.65rem}
+  .robot-hero-content {padding:26px var(--gutter) 36px}
+  .robot-hero h1 {font-size:clamp(3.2rem,11.7vw,5.1rem);margin:16px 0 18px}
+  .cycle-heading {align-items:start;flex-direction:column;margin-bottom:15px}
+  .cycle-steps {grid-template-columns:1fr}
+  .cycle-steps li,.cycle-steps li+li {padding:13px 0;border-left:0;gap:14px}
+}
 </style>
 </head>
 <body>
@@ -100,37 +120,35 @@ html[data-motion=off] .chess-sequence .hero{position:relative;top:auto}
   </nav>
 </header>
 <main>
-<div class="chess-sequence" id="home">
-<section class="hero" aria-labelledby="project-title">
-  <figure class="chess-card" aria-labelledby="chess-name">
-    <div class="chess-display"><canvas id="forge-chess" width="960" height="640" role="img" aria-label="A chess pawn climbs three steps and promotes to a queen">A pawn climbs the chessboard and promotes to a queen.</canvas></div>
-    <div class="chess-legend"><strong id="chess-name">Titan Forge</strong><span id="chess-square" aria-hidden="true">D2</span></div>
-    <div class="chess-caption"><strong id="chess-stage">Observe the board</strong><span id="chess-note">We walked through Vaishali Enclave and recorded the litter we saw.</span></div>
-    <div class="chess-controls" aria-label="Chess animation stages">
-      <button type="button" data-chess-stage="0" aria-pressed="true">Observe</button>
-      <button type="button" data-chess-stage="1" aria-pressed="false">Adapt</button>
-      <button type="button" data-chess-stage="2" aria-pressed="false">Test</button>
-      <button type="button" id="chess-replay">Replay</button>
-    </div>
-    <figcaption>Scroll to advance ↓</figcaption>
+<section class="robot-hero" id="home" aria-labelledby="project-title">
+  <figure class="robot-portrait">
+    <img src="./assets/trash-collector-concept.png" alt="Concept render of Titan Forge’s four-wheel robot with a lifting arm and gripper" width="1672" height="1005" fetchpriority="high">
+    <figcaption>Robot concept render</figcaption>
   </figure>
-  <div class="hero-copy">
-    <p class="eyebrow">Silver Oaks · Hyderabad</p>
-    <h1 id="project-title">Mini Garbage <span>Collector</span></h1>
-    <p>A four-wheel robot with a lifting arm and gripper, repurposed to pick up dry litter in shared spaces.</p>
+  <div class="robot-hero-content">
+    <p class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> Silver Oaks · Hyderabad</p>
+    <h1 id="project-title">Mini Garbage<br><span>Collector.</span></h1>
+    <p class="robot-lede">A four-wheel robot that uses a lifting arm and gripper to pick up dry litter and place it in an onboard tray.</p>
     <div class="hero-actions">
-      <a class="pill primary" href="#model-stage">Try the 3D demo</a>
-      <a class="pill" href="#mission">See the fieldwork</a>
+      <a class="pill primary" href="#model-stage">Explore the 3D robot <span aria-hidden="true">↗</span></a>
+      <a class="pill" href="#collection-cycle">See how it collects <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
-</div>
+<section class="collection-cycle" id="collection-cycle" aria-labelledby="cycle-title">
+  <div class="cycle-heading"><h2 id="cycle-title">The collection cycle</h2><span>Designed for small, dry litter</span></div>
+  <ol class="cycle-steps">
+    <li><span class="cycle-index" aria-hidden="true">01</span><div><h3>Approach</h3><p>Line up the gripper with a small piece of litter.</p></div></li>
+    <li><span class="cycle-index" aria-hidden="true">02</span><div><h3>Grip &amp; lift</h3><p>Lower the arm, close the gripper, then raise the litter clear of the ground.</p></div></li>
+    <li><span class="cycle-index" aria-hidden="true">03</span><div><h3>Deposit</h3><p>Release the litter into the onboard collection tray.</p></div></li>
+  </ol>
+</section>
 <section class="section paper" id="mission">
   <div class="section-marker"><span>Purpose</span><span>Waste management PBL</span></div>
   <div class="mission-grid">
-    <h2 data-edit-key="pbl-forge-mission">From the arena to <span class="accent">shared spaces.</span></h2>
+    <h2 data-edit-key="pbl-forge-mission">Built for litter in <span class="accent">shared spaces.</span></h2>
     <div>
-      <p data-edit-key="pbl-0045">We’re adapting our four-wheel NRL robot to pick up small pieces of dry litter. Our fieldwork helped us decide what kinds of litter to design for.</p>
+      <p data-edit-key="pbl-0045">Our fieldwork showed us what litter ends up along the roadside. We’re adapting our four-wheel NRL robot to handle small, dry items such as paper and plastic packaging.</p>
       <div class="field-record">
         <h3 data-edit-key="pbl-fieldwork-title">Vaishali Enclave</h3>
         <p data-edit-key="pbl-fieldwork-date">28 November · Madeenaguda, Hafeezpet</p>
@@ -139,16 +157,16 @@ html[data-motion=off] .chess-sequence .hero{position:relative;top:auto}
     </div>
   </div>
 </section>
-<section class="lab dark" id="model-stage"><div class="lab-top"><span data-edit-key="pbl-0071">( The machine in motion )</span><span data-edit-key="pbl-0072">Interactive concept · drag to rotate</span></div><div class="lab-scene"><div id="robot-canvas"><img class="canvas-fallback" src="./assets/trash-collector-concept.png" alt="Mini Garbage Collector robot design reference"></div><div class="model-label"><span data-edit-key="pbl-0073">SAME CHASSIS.<br>CLEANER PURPOSE.</span><small data-edit-key="pbl-0074">Interactive concept model · drag to rotate</small></div></div><div class="lab-bottom"><p id="scene-status" aria-live="polite" data-edit-key="pbl-0075">Explore the trash-collection concept. Play the cycle to see paper picked up and placed in the collection tray.</p><div class="demo-controls"><button class="pill" id="play-demo">Play collection cycle</button><button class="pill" id="explode" aria-pressed="false">Exploded view</button><button class="pill" id="robot-awaken" aria-busy="false">Awaken the robot</button><button class="pill" id="robot-spin">Orbit model</button></div></div><div class="component-list"><button class="component active" data-part="drive"><b data-edit-key="pbl-0088">Four-wheel drive</b><small data-edit-key="pbl-0089">Four DC motors form the mobile base.</small><span class="plus" data-edit-key="pbl-0090">−</span></button><button class="component" data-part="brain"><b data-edit-key="pbl-0091">ESP32-S3 control</b><small data-edit-key="pbl-0092">Hexa Commander coordinates the hardware.</small><span class="plus" data-edit-key="pbl-0093">＋</span></button><button class="component" data-part="arm"><b data-edit-key="pbl-0094">Lift + grip</b><small data-edit-key="pbl-0095">Separate servos move the arm and gripper.</small><span class="plus" data-edit-key="pbl-0096">＋</span></button><button class="component" data-part="chassis"><b data-edit-key="pbl-0097">The reused platform</b><small data-edit-key="pbl-0098">NRL foundations, adapted for the PBL prototype.</small><span class="plus" data-edit-key="pbl-0099">＋</span></button></div></section>
-<section class="works section dark" id="machine"><div class="section-marker"><span class="spread-word" data-spread data-edit-key="pbl-0046">Machine</span><span data-edit-key="pbl-0047">One platform. New possibilities.</span></div><h2 data-lines data-edit-key="pbl-0048">Built to move.<br><span class="accent" data-edit-key="pbl-0049">Adapted to collect.</span></h2><div class="project-grid">
+<section class="lab dark" id="model-stage"><div class="lab-top"><span data-edit-key="pbl-0071">Interactive prototype</span><span data-edit-key="pbl-0072">Interactive concept · drag to rotate</span></div><h2>Watch the robot collect.</h2><div class="lab-scene"><div id="robot-canvas"><img class="canvas-fallback" src="./assets/trash-collector-concept.png" alt="Mini Garbage Collector robot design reference"></div><div class="model-label"><span data-edit-key="pbl-0073">MINI GARBAGE COLLECTOR</span><small data-edit-key="pbl-0074">Interactive concept model · drag to rotate</small></div></div><div class="lab-bottom"><p id="scene-status" aria-live="polite" data-edit-key="pbl-0075">Explore the trash-collection concept. Play the cycle to see paper picked up and placed in the collection tray.</p><div class="demo-controls"><button class="pill" id="play-demo">Play collection cycle</button><button class="pill" id="explode" aria-pressed="false">Exploded view</button><button class="pill" id="robot-awaken" aria-busy="false">Awaken the robot</button><button class="pill" id="robot-spin">Orbit model</button></div></div><div class="component-list"><button class="component active" data-part="drive"><b data-edit-key="pbl-0088">Four-wheel drive</b><small data-edit-key="pbl-0089">Four DC motors form the mobile base.</small><span class="plus" data-edit-key="pbl-0090">−</span></button><button class="component" data-part="brain"><b data-edit-key="pbl-0091">ESP32-S3 control</b><small data-edit-key="pbl-0092">Hexa Commander coordinates the hardware.</small><span class="plus" data-edit-key="pbl-0093">＋</span></button><button class="component" data-part="arm"><b data-edit-key="pbl-0094">Lift + grip</b><small data-edit-key="pbl-0095">Separate servos move the arm and gripper.</small><span class="plus" data-edit-key="pbl-0096">＋</span></button><button class="component" data-part="chassis"><b data-edit-key="pbl-0097">The reused platform</b><small data-edit-key="pbl-0098">NRL foundations, adapted for the PBL prototype.</small><span class="plus" data-edit-key="pbl-0099">＋</span></button></div></section>
+<section class="works section dark" id="machine"><div class="section-marker"><span class="spread-word" data-spread data-edit-key="pbl-0046">Machine</span><span data-edit-key="pbl-0047">Chassis · gripper · controller</span></div><h2 data-lines data-edit-key="pbl-0048">Built to move.<br><span class="accent" data-edit-key="pbl-0049">Adapted to collect.</span></h2><div class="project-grid">
 <article class="project project-base"><a class="work-link project-art" href="#model-stage" aria-label="Explore the four-wheel robot" data-edit-key="pbl-0050"><img src="./assets/trash-collector-concept.png" alt="Earlier visual reference of the Mini Garbage Collector chassis, wheels and electronics" loading="lazy"><span class="hover-disc cursor-work" data-edit-key="pbl-0051">Explore</span></a><div class="project-info"><h3 data-edit-key="pbl-0052">THE FOUNDATION</h3><p data-edit-key="pbl-0053">Four wheels. A chassis repurposed for litter collection.</p><a class="under-link" href="#model-stage" data-edit-key="pbl-0054">Explore the base</a></div></article>
 <article class="project project-grip"><a class="work-link project-art gripper-art" href="#model-stage" aria-label="Explore the lifting arm and gripper" data-edit-key="pbl-0055"><svg viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="chrome" x1="0" x2="1"><stop stop-color="#373737"/><stop offset=".4" stop-color="#eee"/><stop offset=".55" stop-color="#777"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#555"/></lineargradient></defs><g class="grip-svg"><path d="M260 575V300h80v275" fill="url(#chrome)"/><circle cx="300" cy="300" r="62" fill="#171717" stroke="#aaa" stroke-width="10"/><circle cx="300" cy="300" r="26" fill="url(#chrome)"/><g class="jaw jaw-left"><path d="M265 280L175 205 155 85 205 60 235 170 292 230Z" fill="url(#chrome)" stroke="#333" stroke-width="2"/><path d="M158 85l-10-35 45-10 12 20" fill="#222"/></g><g class="jaw jaw-right"><path d="M335 280L425 205 445 85 395 60 365 170 308 230Z" fill="url(#chrome)" stroke="#333" stroke-width="2"/><path d="M442 85l10-35-45-10-12 20" fill="#222"/></g></g></svg><span class="art-tag" data-edit-key="pbl-0056">Lift. Grip. Release.</span><span class="hover-disc cursor-work" data-edit-key="pbl-0057">Explore</span></a><div class="project-info"><h3 data-edit-key="pbl-0058">A LITTLE REACH</h3><p data-edit-key="pbl-0059">Two servo motions. One collection idea.</p><a class="under-link" href="#model-stage" data-edit-key="pbl-0060">Explore the mechanism</a></div></article>
 <article class="project project-brain"><a class="work-link project-art brain-art" href="#model-stage" aria-label="Explore ESP32-S3 control" data-edit-key="pbl-0061"><div class="circuit" aria-hidden="true"><span class="chip" data-edit-key="pbl-0062">ESP32<br><small data-edit-key="pbl-0063">S3</small></span><i></i><i></i><i></i><i></i><b data-edit-key="pbl-0064">HEXA COMMANDER</b></div><span class="hover-disc cursor-work" data-edit-key="pbl-0065">Explore</span></a><div class="project-info"><h3 data-edit-key="pbl-0066">THE THINKING PART</h3><p data-edit-key="pbl-0067">ESP32-S3. Coordinating movement.</p><a class="under-link" href="#model-stage" data-edit-key="pbl-0068">Explore the electronics</a></div></article></div>
 <div class="works-end"><a class="pill" href="#model-stage" data-edit-key="pbl-0069">Meet the machine <i class="circle-mark" aria-hidden="true"></i></a><span data-edit-key="pbl-0070">Design · build · test · repeat</span></div></section>
-<section class="journey section paper" id="journey"><div class="section-marker"><span class="spread-word" data-spread data-edit-key="pbl-0107">Process</span><span data-edit-key="pbl-0108">( Our PBL journey )</span></div><div class="journey-title"><h2 data-lines data-edit-key="pbl-0109">Good ideas.<br><span class="accent" data-edit-key="pbl-0110">Real work.</span></h2><p data-edit-key="pbl-0111">Five stages. Every decision documented.<br>From the first question to the final reflection.</p></div><div class="journey-layout"><div class="stage-tabs" role="tablist" aria-label="PBL stages" aria-orientation="vertical"></div><article id="stage-panel" class="stage-panel" role="tabpanel" tabindex="0"></article></div></section>
-<section class="crew section" id="crew"><div class="section-marker"><span class="spread-word" data-spread data-edit-key="pbl-titan-team-heading">Team</span><span data-edit-key="pbl-titan-team-caption">( Titan Forge · Trash collection )</span></div><div class="crew-intro"><h2 data-lines data-edit-key="pbl-titan-team-title">Three minds.<br><span class="accent">Cleaner spaces.</span></h2><p data-edit-key="pbl-titan-team-intro">Ronak, Avyukth and Nikshit.<br>Building a practical small-litter collection prototype.</p></div><div class="crew-grid titan-team-three"><article data-team-member="ronak"><div class="team-photo-placeholder" aria-label="Photo placeholder for Ronak"><span aria-hidden="true">R</span><small>Photo to be added</small></div><h3 data-edit-key="pbl-titan-team-ronak">Ronak</h3><p data-edit-key="pbl-titan-team-ronak-caption">Titan Forge · Team member</p></article><article data-team-member="avyukth"><div class="team-photo-placeholder" aria-label="Photo placeholder for Avyukth"><span aria-hidden="true">A</span><small>Photo to be added</small></div><h3 data-edit-key="pbl-titan-team-avyukth">Avyukth</h3><p data-edit-key="pbl-titan-team-avyukth-caption">Titan Forge · Team member</p></article><article data-team-member="nikshit"><div class="team-photo-placeholder" aria-label="Photo placeholder for Nikshit"><span aria-hidden="true">N</span><small>Photo to be added</small></div><h3 data-edit-key="pbl-titan-team-nikshit">Nikshit</h3><p data-edit-key="pbl-titan-team-nikshit-caption">Titan Forge · Team member</p></article></div></section>
+<section class="journey section paper" id="journey"><div class="section-marker"><span class="spread-word" data-spread data-edit-key="pbl-0107">Process</span><span data-edit-key="pbl-0108">( Our PBL journey )</span></div><div class="journey-title"><h2 data-lines data-edit-key="pbl-0109">From fieldwork<br><span class="accent" data-edit-key="pbl-0110">to prototype.</span></h2><p data-edit-key="pbl-0111">Explore the five stages of our project and record your own observations in the field journal.</p></div><div class="journey-layout"><div class="stage-tabs" role="tablist" aria-label="PBL stages" aria-orientation="vertical"></div><article id="stage-panel" class="stage-panel" role="tabpanel" tabindex="0"></article></div></section>
+<section class="crew section" id="crew"><div class="section-marker"><span class="spread-word" data-spread data-edit-key="pbl-titan-team-heading">Team</span><span data-edit-key="pbl-titan-team-caption">( Titan Forge · Trash collection )</span></div><div class="crew-intro"><h2 data-lines data-edit-key="pbl-titan-team-title">The Titan Forge team.</h2><p data-edit-key="pbl-titan-team-intro">Ronak, Avyukth and Nikshit.<br>Building a practical small-litter collection prototype.</p></div><div class="crew-grid titan-team-three"><article data-team-member="ronak"><div class="team-photo-placeholder" aria-hidden="true"><span aria-hidden="true">R</span></div><h3 data-edit-key="pbl-titan-team-ronak">Ronak</h3></article><article data-team-member="avyukth"><div class="team-photo-placeholder" aria-hidden="true"><span aria-hidden="true">A</span></div><h3 data-edit-key="pbl-titan-team-avyukth">Avyukth</h3></article><article data-team-member="nikshit"><div class="team-photo-placeholder" aria-hidden="true"><span aria-hidden="true">N</span></div><h3 data-edit-key="pbl-titan-team-nikshit">Nikshit</h3></article></div></section>
 <section class="faq section paper"><div class="section-marker"><span class="spread-word" data-spread data-edit-key="pbl-0138">FAQs</span><span data-edit-key="pbl-0139">( Questions about the project )</span></div><div class="faq-grid"><p data-edit-key="pbl-0140">Project questions</p><div><details><summary data-edit-key="pbl-0141">What does the Mini Garbage Collector do?<span data-edit-key="pbl-0142">＋</span></summary><p data-edit-key="pbl-0143">It explores collecting small pieces of dry litter using a mobile robot, lifting arm and gripper. Its performance will be evaluated through prototype tests.</p></details><details><summary data-edit-key="pbl-0144">Is this the same NRL robot?<span data-edit-key="pbl-0145">＋</span></summary><p data-edit-key="pbl-0146">Yes. We are reusing the NRL robot foundation: the four-wheel drive base, Hexa Commander ESP32-S3 controller and servo-operated arm and gripper.</p></details><details><summary data-edit-key="pbl-0147">Is the 3D demonstration real robot footage?<span data-edit-key="pbl-0148">＋</span></summary><p data-edit-key="pbl-0149">The 3D model, animated collection cycle and cinematic images are concept visualizations. Real observations and test evidence belong in the field journal.</p></details><details><summary data-edit-key="pbl-0150">Where do we record our work?<span data-edit-key="pbl-0151">＋</span></summary><p data-edit-key="pbl-0152">The field journal has prompts for all five PBL stages. Add notes and project photos, export a backup, or print a stage to PDF.</p><button class="under-link journal-open">Open the journal</button></details></div></div></section>
-</main><footer class="dark"><div class="footer-top"><h2 data-lines data-edit-key="pbl-0153">Project <span class="accent" data-edit-key="pbl-0154">journal</span></h2><div><button class="pill journal-open">Document the journey <i class="circle-mark" aria-hidden="true"></i></button><a class="under-link" href="#home" data-edit-key="pbl-0155">Back to the beginning</a></div></div><div class="footer-meta"><span data-edit-key="pbl-0156">Titan Forge · Trash collection project</span><span data-edit-key="pbl-0157">Silver Oaks · Hyderabad</span><span data-edit-key="pbl-0158">PBL project</span></div> <a href="https://www.primal-instinct.net/">Primal Instinct visual reference ↗</a></footer><dialog id="journal"><div class="journal-header"><div><span class="section-kicker">DESIGN THINKERS’ FIELD JOURNAL</span><h2>WORK IN PROGRESS.</h2></div><button class="close-dialog" aria-label="Close journal">×</button></div><p class="journal-intro">Capture your observations, decisions and evidence. Notes and photos save in this browser. Export a backup to keep a copy.</p><div class="journal-toolbar"><label>Stage<select id="journal-stage"></select></label><div><button class="outline" id="export-journal">Export backup</button><button class="outline" id="print-journal">Print / Save PDF</button></div></div><div id="journal-fields"></div><div class="evidence-upload"><label for="evidence">Add a project photo <span>JPG, PNG or WebP · up to 8 MB</span></label><input type="file" id="evidence" accept="image/jpeg,image/png,image/webp"><div id="evidence-grid"></div></div><p id="save-status" role="status">Ready for your project evidence.</p></dialog><button id="motion-toggle" aria-pressed="true" aria-label="Pause visual animations"><span aria-hidden="true" data-edit-key="pbl-0169">Ⅱ</span> Motion on</button><div id="toast" role="status"></div>
+</main><footer class="dark"><div class="footer-top"><h2 data-lines data-edit-key="pbl-0153">Project <span class="accent" data-edit-key="pbl-0154">journal</span></h2><div><button class="pill journal-open">Document the journey <i class="circle-mark" aria-hidden="true"></i></button><a class="under-link" href="#home" data-edit-key="pbl-0155">Back to the beginning</a></div></div><div class="footer-meta"><span data-edit-key="pbl-0156">Titan Forge · Trash collection project</span><span data-edit-key="pbl-0157">Silver Oaks · Hyderabad</span><span data-edit-key="pbl-0158">PBL project</span></div></footer><dialog id="journal"><div class="journal-header"><div><span class="section-kicker">DESIGN THINKERS’ FIELD JOURNAL</span><h2>WORK IN PROGRESS.</h2></div><button class="close-dialog" aria-label="Close journal">×</button></div><p class="journal-intro">Capture your observations, decisions and evidence. Notes and photos save in this browser. Export a backup to keep a copy.</p><div class="journal-toolbar"><label>Stage<select id="journal-stage"></select></label><div><button class="outline" id="export-journal">Export backup</button><button class="outline" id="print-journal">Print / Save PDF</button></div></div><div id="journal-fields"></div><div class="evidence-upload"><label for="evidence">Add a project photo <span>JPG, PNG or WebP · up to 8 MB</span></label><input type="file" id="evidence" accept="image/jpeg,image/png,image/webp"><div id="evidence-grid"></div></div><p id="save-status" role="status">Ready for your project evidence.</p></dialog><button id="motion-toggle" aria-pressed="true" aria-label="Pause visual animations"><span aria-hidden="true" data-edit-key="pbl-0169">Ⅱ</span> Motion on</button><div id="toast" role="status"></div>
 <script src="./app.js"></script>
 <script>
 (() => {
@@ -198,272 +216,6 @@ html[data-motion=off] .chess-sequence .hero{position:relative;top:auto}
     }
   });
   setMotion(enabled);
-})();
-</script>
-<script>
-(() => {
-  const canvas = document.getElementById('forge-chess');
-  const ctx = canvas.getContext('2d', {alpha: true});
-  if (!ctx) return;
-
-  const sequence = document.querySelector('.chess-sequence');
-  const steps = Array.from(document.querySelectorAll('[data-chess-stage]'));
-  const replay = document.getElementById('chess-replay');
-  const title = document.getElementById('chess-stage');
-  const note = document.getElementById('chess-note');
-  const square = document.getElementById('chess-square');
-  const chapter = [
-    {at: 0, title: 'Observe the board', note: 'We walked through Vaishali Enclave and recorded the litter we saw.'},
-    {at: .48, title: 'Adapt the chassis', note: 'We reused the drive base and gave the arm and gripper a new job.'},
-    {at: 1, title: 'Test the collection cycle', note: 'We use the 3D demo to explain the pickup and deposit cycle.'},
-  ];
-  const pawn = [[0,.44],[.08,.49],[.18,.48],[.26,.37],[.36,.3],[.68,.23],[.90,.17],[1.02,.26],[1.13,.25],[1.18,.16],[1.28,.25],[1.43,.29],[1.57,.19],[1.63,0]];
-  const queen = [[0,.5],[.10,.54],[.22,.50],[.34,.39],[.52,.3],[.93,.21],[1.30,.17],[1.40,.32],[1.49,.32],[1.56,.21],[1.68,.25],[1.84,.32],[1.97,.39],[2.03,.37]];
-  const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-  const mix = (a, b, t) => a + (b - a) * t;
-  const ease = t => t * t * (3 - 2 * t);
-  let position = 0;
-  let from = 0;
-  let until = 0;
-  let started = 0;
-  let duration = 0;
-  let frame = 0;
-  const stickyHero = sequence.querySelector('.hero');
-  let lastScroll = NaN;
-  let lastStage = -1;
-  let yaw = 0;
-
-  function project(x, row, z = 0) {
-    const across = x * Math.cos(yaw) - row * Math.sin(yaw);
-    const depth = x * Math.sin(yaw) + row * Math.cos(yaw);
-    const scale = 71 * (1 - depth * .045);
-    return [480 + across * scale, 405 - (depth * .38 + z) * scale, scale];
-  }
-
-  function surface(corners, fill, stroke) {
-    ctx.beginPath();
-    corners.forEach(([x, row, z], i) => {
-      const [sx, sy] = project(x, row, z);
-      if (i) ctx.lineTo(sx, sy);
-      else ctx.moveTo(sx, sy);
-    });
-    ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.fill();
-    if (stroke) {
-      ctx.strokeStyle = stroke;
-      ctx.stroke();
-    }
-  }
-
-  function ellipse(x, y, rx, ry, fill) {
-    if (rx <= 0 || ry <= 0) return;
-    ctx.beginPath();
-    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-    ctx.fillStyle = fill;
-    ctx.fill();
-  }
-
-  function piece(x, row, outline, color, size = 1, lift = 0, opacity = 1, crown = false) {
-    const [baseX, baseY, base] = project(x, row, stepHeight(row));
-    ctx.save();
-    ctx.globalAlpha = opacity;
-    ellipse(baseX + base * .11, baseY + base * .07, base * .55 * size, base * .21 * size, '#09060891');
-    const projected = outline.map(([z, radius]) => {
-      const [sx, sy, scale] = project(x, row, stepHeight(row) + z * size + lift);
-      return [sx, sy, radius * size * scale];
-    });
-    const rate = base * size;
-    const metal = ctx.createLinearGradient(baseX - rate * .56, 0, baseX + rate * .56, 0);
-    color.forEach((stop, i) => metal.addColorStop([0,.21,.39,.61,.85,1][i], stop));
-    ctx.beginPath();
-    projected.forEach(([sx, sy, r], i) => {
-      if (i) ctx.lineTo(sx - r, sy);
-      else ctx.moveTo(sx - r, sy);
-    });
-    [...projected].reverse().forEach(([sx, sy, r]) => ctx.lineTo(sx + r, sy));
-    ctx.closePath();
-    ctx.fillStyle = metal;
-    ctx.fill();
-    ctx.lineWidth = Math.max(1, rate * .014);
-    ctx.strokeStyle = color[2];
-    ctx.stroke();
-    for (const i of [1, 3, 7]) {
-      const [sx, sy, radius] = projected[i];
-      ctx.beginPath();
-      ctx.ellipse(sx, sy, radius, radius * .24, 0, 0, Math.PI);
-      ctx.strokeStyle = color[3];
-      ctx.stroke();
-    }
-    if (crown) {
-      const [sx, sy, r] = projected.at(-1);
-      ctx.beginPath();
-      ctx.moveTo(sx - r, sy + 1);
-      ctx.lineTo(sx - r * 1.08, sy - rate * .20);
-      ctx.lineTo(sx - r * .55, sy - rate * .07);
-      ctx.lineTo(sx, sy - rate * .27);
-      ctx.lineTo(sx + r * .55, sy - rate * .07);
-      ctx.lineTo(sx + r * 1.08, sy - rate * .20);
-      ctx.lineTo(sx + r, sy + 1);
-      ctx.closePath();
-      ctx.fillStyle = metal;
-      ctx.fill();
-      ctx.strokeStyle = color[2];
-      ctx.stroke();
-      ellipse(sx, sy - rate * .32, rate * .07, rate * .07, color[2]);
-    }
-    ctx.restore();
-  }
-
-  const stepHeight = row => row < -1 ? 0 : row < 2 ? .36 : .72;
-
-  function draw(p) {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = '#0b0a0b';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    const portrait = canvas.width < canvas.height * .94;
-    const scale = Math.min(canvas.width / (portrait ? 600 : 850), canvas.height / (portrait ? 740 : 550));
-    const center = canvas.width * (portrait ? .53 : .69);
-    const baseline = canvas.height * (portrait ? .52 : .51);
-    ctx.setTransform(scale, 0, 0, scale, center - 480 * scale, baseline - 330 * scale);
-    const glow = ctx.createRadialGradient(510,300,25,510,300,620);
-    glow.addColorStop(0,'#6a2628');
-    glow.addColorStop(.45,'#321419');
-    glow.addColorStop(1,'#0b0a0b00');
-    ctx.fillStyle = glow;
-    ctx.fillRect(-140,-320,1510,1250);
-    yaw = mix(-.58, -.95, ease(p));
-    const r = p < .48
-      ? mix(2, 4, ease(p / .48))
-      : mix(4, 8, ease((p - .48) / .52));
-    const heroRow = r - 4.5;
-    const rim = [[-4.14,-4.14], [4.14,-4.14], [4.14,4.14], [-4.14,4.14]];
-    surface([rim[0],rim[1],[...rim[1],-.32],[...rim[0],-.32]], '#261617', '#a25b503f');
-    surface([rim[1],rim[2],[...rim[2],-.32],[...rim[1],-.32]], '#180e15', '#a25b503f');
-    surface(rim, '#8c514d', '#e7927466');
-    for (let row = 7; row >= 0; row--) {
-      for (let file = 0; file < 8; file++) {
-        const x = file - 4;
-        const y = row - 4;
-        const active = file === 3 && row === Math.round(r) - 1;
-        const fill = active ? '#e59877' : (file + row) % 2 ? '#c3aa92' : '#311f27';
-        const height = stepHeight(y);
-        const lower = stepHeight(y - 1) - .16;
-        surface([[x,y,lower],[x+1,y,lower],[x+1,y,height],[x,y,height]], '#38232a', '#b5756250');
-        surface([[x,y,height],[x+1,y,height],[x+1,y+1,height],[x,y+1,height]], fill, '#84544d60');
-      }
-    }
-    const copper = ['#511b29','#db735f','#ffcfa7','#a74042','#6c2030','#e19a79'];
-    const graphite = ['#1c121a','#714350','#a87978','#482634','#23131c','#553849'];
-    const cameo = [[-2.5,2.5],[1.5,2.5],[2.5,1.5],[-2.5,-2.5],[1.5,-1.5],[2.5,-2.5]];
-    const promotion = ease(clamp((p - .85) / .15));
-    const objects = cameo.map(([x,row]) => ({x,row,main:false}));
-    objects.push({x:-.5,row:heroRow,main:true});
-    const order = item => item.x * Math.sin(yaw) + item.row * Math.cos(yaw);
-    objects.sort((a,b) => order(b) - order(a));
-    for (const {x,row,main} of objects) {
-      if (!main) {
-        piece(x,row,pawn,graphite,.83);
-        continue;
-      }
-      const [sx, sy, scale] = project(x,row,stepHeight(row));
-      const highlight = ctx.createRadialGradient(sx,sy,0,sx,sy,scale*1.2);
-      highlight.addColorStop(0, '#ffd0a290');
-      highlight.addColorStop(1, '#ffc49700');
-      ellipse(sx,sy,scale*1.2,scale*.38,highlight);
-      if (promotion < 1) piece(x,row,pawn,copper,1.62,Math.sin(p * Math.PI * 4) ** 2 * .09,1-promotion);
-      if (promotion > 0) piece(x,row,queen,copper,1.62,.2*(1-promotion),promotion,true);
-    }
-    const label = 'D' + Math.round(r);
-    if (square.textContent !== label) square.textContent = label;
-    const index = p < .27 ? 0 : p < .76 ? 1 : 2;
-    if (index !== lastStage) {
-      const stage = chapter[index];
-      title.textContent = stage.title;
-      note.textContent = stage.note;
-      steps.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-      lastStage = index;
-    }
-  }
-
-  function fit() {
-    const ratio = Math.min(devicePixelRatio || 1, 1.75);
-    const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
-    const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
-    if (canvas.width !== width) canvas.width = width;
-    if (canvas.height !== height) canvas.height = height;
-    draw(position);
-  }
-
-  function tick(now) {
-    if (!started) started = now;
-    const t = clamp((now - started) / duration);
-    position = mix(from, until, ease(t));
-    draw(position);
-    frame = t < 1 ? requestAnimationFrame(tick) : 0;
-  }
-
-  function moveTo(target, milliseconds) {
-    cancelAnimationFrame(frame);
-    if (document.documentElement.dataset.motion === 'off' || target === position) {
-      frame = 0;
-      position = target;
-      draw(position);
-      return;
-    }
-    from = position;
-    until = target;
-    started = 0;
-    duration = milliseconds;
-    frame = requestAnimationFrame(tick);
-  }
-
-  function scrollMotion() {
-    if (getComputedStyle(stickyHero).position !== 'sticky') return;
-    if (document.documentElement.dataset.motion === 'off' || scrollY === lastScroll) return;
-    lastScroll = scrollY;
-    const travel = sequence.offsetHeight - stickyHero.offsetHeight;
-    if (travel <= 0) return;
-    const progress = clamp((70 - sequence.getBoundingClientRect().top) / travel);
-    if (progress === position && !frame) return;
-    cancelAnimationFrame(frame);
-    frame = 0;
-    position = progress;
-    draw(position);
-  }
-
-  steps.forEach((button, i) => button.addEventListener('click', () => moveTo(chapter[i].at, 700)));
-  replay.addEventListener('click', () => {
-    position = 0;
-    draw(position);
-    moveTo(1, 4250);
-  });
-  let scrollQueued = false;
-  window.addEventListener('scroll', () => {
-    if (scrollQueued) return;
-    scrollQueued = true;
-    requestAnimationFrame(() => {
-      scrollQueued = false;
-      scrollMotion();
-    });
-  }, {passive:true});
-  function syncMotion() {
-    const enabled = document.documentElement.dataset.motion !== 'off';
-    replay.hidden = !enabled;
-    replay.parentElement.classList.toggle('replay-hidden', !enabled);
-    if (enabled) {
-      lastScroll = NaN;
-      scrollMotion();
-    } else {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      if (document.activeElement === replay) steps[lastStage]?.focus();
-    }
-  }
-  window.addEventListener('forge-motion', syncMotion);
-  new ResizeObserver(fit).observe(canvas);
-  fit();
-  syncMotion();
 })();
 </script>
 <script type="module" src="./scene.js"></script>
