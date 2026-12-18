@@ -50,7 +50,9 @@ function installFilm(mount) {
   filmRenderer.setPixelRatio(Math.min(1.45,devicePixelRatio));
   filmRenderer.setClearColor(0,0);
   filmRenderer.toneMapping=THREE.ACESFilmicToneMapping;
-  filmRenderer.toneMappingExposure=1.25;
+  filmRenderer.toneMappingExposure=1.16;
+  filmRenderer.shadowMap.enabled=true;
+  filmRenderer.shadowMap.type=THREE.PCFSoftShadowMap;
   filmRenderer.domElement.setAttribute('aria-hidden','true');
 
   const filmRobot=robot.clone(true);
@@ -70,13 +72,20 @@ function installFilm(mount) {
   filmPlatform.material=platform.material.clone();
   filmPlatform.material.opacity=1;
   filmScene.add(filmRobot,filmPaper,filmPlatform,bottle.clone(true),cardboard.clone());
-  const rim=new THREE.Mesh(new THREE.TorusGeometry(3.51,.015,8,100),new THREE.MeshBasicMaterial({color:0xb5d664}));
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(3.51,.015,8,100),new THREE.MeshBasicMaterial({color:0xff394d}));
   rim.rotation.x=-Math.PI/2;
   rim.position.y=-.02;
-  filmScene.add(rim,new THREE.HemisphereLight(0xe7edf1,0x34312b,2.2));
-  for(const [color,power,point] of [[0xfff6e3,4,[3,6,5]],[0x9ed1f5,3,[-4,4,-5]],[0xff8a61,1.5,[3,1,-2]]]){
+  filmScene.add(rim,new THREE.HemisphereLight(0xffded9,0x17070e,1.08));
+  for(const [color,power,point] of [[0xffe7df,3.15,[2,6,5]],[0xff0c32,6.3,[-4,3,-5]],[0xff263c,3.5,[5,1,-2]]]){
     const lamp=new THREE.DirectionalLight(color,power);
     lamp.position.set(...point);
+    if(color===0xffe7df){
+      lamp.castShadow=true;
+      lamp.shadow.mapSize.set(1024,1024);
+      Object.assign(lamp.shadow.camera,{left:-6,right:6,top:6,bottom:-6,far:25});
+      lamp.shadow.normalBias=.035;
+      lamp.shadow.bias=-.00015;
+    }
     filmScene.add(lamp);
   }
 
@@ -132,7 +141,7 @@ function installFilm(mount) {
     filmCamera.position.set(Math.sin(angle)*range,smooth(heights[step],heights[step+1],mix),Math.cos(angle)*range);
     target.set(0,1,0);
     filmCamera.lookAt(target);
-    filmPlatform.material.color.setHex(chapter===1?0x6c7064:0x282c24);
+    filmPlatform.material.color.setHex(chapter===2?0x30131b:0x170e15);
     filmRenderer.render(filmScene,filmCamera);
   }
   const queue=()=>{if(frame===null&&visible)frame=requestAnimationFrame(paint)};
