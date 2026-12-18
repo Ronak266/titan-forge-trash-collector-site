@@ -110,6 +110,74 @@ body {background:var(--ink)}
   .cycle-steps li,.cycle-steps li+li {padding:13px 0;border-left:0;gap:14px}
 }
 </style>
+
+<style>
+.robot-film{--film-paper:#f1f2eb;--film-ink:#121410;--film-accent:#d9fa83;background:var(--film-ink)}
+.robot-film.film-ready{height:490svh}
+.film-stage{
+  position:relative;isolation:isolate;overflow:hidden;
+  height:calc(100svh - 70px);min-height:455px;
+  color:var(--film-paper);background:radial-gradient(ellipse at 50% 55%,#353c31 0%,#161a14 47%,#0e110d 79%);
+  transition:background-color .4s,color .4s;
+}
+.film-ready .film-stage{position:sticky;top:70px}
+.robot-film[data-chapter="1"] .film-stage{color:#192017;background:radial-gradient(ellipse at 50% 55%,#f3f4e9,#c3c6b4 80%)}
+.robot-film[data-chapter="2"] .film-stage{background:radial-gradient(ellipse at 53% 50%,#43342c,#171311 75%)}
+.robot-film[data-chapter="3"] .film-stage{background:radial-gradient(ellipse at 50% 53%,#394b28,#0e140d 79%)}
+.film-visual{position:absolute;z-index:-1;inset:4% 16% 5%;overflow:hidden}
+.film-visual img{width:100%;height:100%;object-fit:contain;mask-image:radial-gradient(ellipse at center,#000 34%,#0000 75%)}
+.film-visual canvas{display:block;position:absolute;inset:0}
+.film-visual.film-rendering img{visibility:hidden}
+.film-copy{position:relative;height:100%;pointer-events:none;padding:clamp(28px,6vh,78px) var(--gutter) 105px}
+.film-chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40%;align-items:start}
+.film-kicker{font:650 .73rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:#d5ed9e;margin:0 0 14px}
+[data-chapter="1"] .film-kicker{color:#3e5b24}
+.film-chapter h1,.film-chapter h2{
+  font-size:clamp(2.8rem,5.3vw,7.2rem);letter-spacing:-.07em;line-height:.91;
+  overflow-wrap:normal;margin:0;text-wrap:balance;
+}
+.film-chapter > p{justify-self:end;text-align:right;font-size:clamp(.95rem,1.45vw,1.28rem);max-width:25ch;line-height:1.45}
+.film-rail{
+  position:absolute;z-index:2;bottom:clamp(17px,4vh,46px);left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:12px;max-width:calc(100% - 28px);padding:10px;
+  color:#f2f2e9;background:#181c15ec;border:1px solid #a2a58c75;border-radius:12px;
+}
+.film-rail a{white-space:nowrap;padding:8px 10px;text-decoration:none;color:#e9fbb9;font-weight:650;font-size:.86rem}
+.film-rail a:hover{text-decoration:underline}
+.film-steps{display:none;align-items:center;gap:2px}
+.film-ready .film-steps{display:flex}
+.film-steps button{background:none;color:#e2e3d6;border:0;border-radius:6px;font-size:.82rem;padding:8px}
+.film-steps button:hover,.film-steps button[aria-current]{background:#d9fa83;color:#1a2013}
+.film-progress{position:absolute;inset:-5px 0 auto;height:2px;background:#acbf7e55;overflow:hidden}
+.film-meter{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:#d9fa83}
+.collection-cycle{background:#f1f2e9;color:#161b13}
+.cycle-heading h2{font-size:clamp(2.5rem,6vw,6.5rem);letter-spacing:-.065em}
+@media(max-width:850px){
+  .film-visual{inset:8% 7% 7%}
+  .film-chapter{gap:27%}
+}
+@media(max-width:620px){
+  .film-stage{min-height:475px}
+  .robot-film.film-ready{height:405svh}
+  .film-visual{inset:17% 0 14%}
+  .film-copy{padding:23px var(--gutter) 80px}
+  .film-chapter{display:block}
+  .film-chapter h1,.film-chapter h2{font-size:clamp(2.45rem,9vw,4.4rem)}
+  .film-kicker{margin-bottom:8px}
+  .film-chapter > p{position:absolute;left:var(--gutter);bottom:82px;text-align:left;font-size:.93rem;max-width:32ch}
+  .film-rail{gap:3px;bottom:23px;padding:5px}
+  .film-rail a,.film-steps button{font-size:.69rem;padding:7px 4px}
+}
+html[data-motion="off"] .robot-film.film-ready{height:auto}
+html[data-motion="off"] .film-ready .film-stage{position:relative;top:auto}
+html[data-motion="off"] .film-steps,html[data-motion="off"] .film-progress{display:none}
+@media(prefers-reduced-motion:reduce){
+  .film-stage{transition:none}
+  .robot-film.film-ready{height:auto}
+  .film-ready .film-stage{position:relative;top:auto}
+  .film-steps,.film-progress{display:none!important}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#mission">Skip to project</a>
@@ -126,18 +194,38 @@ body {background:var(--ink)}
   </nav>
 </header>
 <main>
-<section class="robot-hero" id="home" aria-labelledby="project-title">
-  <figure class="robot-portrait">
-    <img src="./assets/trash-collector-concept.png" alt="Concept render of Titan Forge’s four-wheel robot with a lifting arm and gripper" width="1672" height="1005" fetchpriority="high">
-    <figcaption>Robot concept render</figcaption>
-  </figure>
-  <div class="robot-hero-content">
-    <p class="eyebrow"><span class="signal-dot" aria-hidden="true"></span> Silver Oaks · Hyderabad</p>
-    <h1 id="project-title">Mini Garbage<br><span>Collector.</span></h1>
-    <p class="robot-lede">A four-wheel robot that uses a lifting arm and gripper to pick up dry litter and place it in an onboard tray.</p>
-    <div class="hero-actions">
-      <a class="pill primary" href="#model-stage">Explore the 3D robot <span aria-hidden="true">↗</span></a>
-      <a class="pill" href="#collection-cycle">See how it collects <span aria-hidden="true">↓</span></a>
+<section class="robot-film" id="home" data-chapter="0" aria-labelledby="project-title">
+  <div class="film-stage">
+    <div class="film-visual">
+      <img src="./assets/trash-collector-concept.png" width="1672" height="1005" fetchpriority="high" alt="Titan Forge robot concept render">
+    </div>
+    <div class="film-copy">
+      <div class="film-chapter">
+        <div><p class="film-kicker">Titan Forge · Silver Oaks Hyderabad</p><h1 id="project-title">Mini Garbage<br>Collector</h1></div>
+        <p>A four-wheel robot designed to collect dry litter. Scroll to see the approach, pickup and deposit.</p>
+      </div>
+      <div class="film-chapter" hidden>
+        <div><p class="film-kicker">Approach</p><h2>Find the litter.</h2></div>
+        <p>The chassis lines up the gripper with a piece of paper.</p>
+      </div>
+      <div class="film-chapter" hidden>
+        <div><p class="film-kicker">Pickup</p><h2>Grip.<br>Lift.</h2></div>
+        <p>The arm lowers the gripper, closes it around the paper and lifts it off the ground.</p>
+      </div>
+      <div class="film-chapter" hidden>
+        <div><p class="film-kicker">Deposit</p><h2>Into the tray.</h2></div>
+        <p>The arm turns and releases the paper into the onboard tray.</p>
+      </div>
+    </div>
+    <div class="film-rail">
+      <div class="film-progress" aria-hidden="true"><span class="film-meter"></span></div>
+      <div class="film-steps" aria-label="Collection chapters">
+        <button type="button" data-film-step aria-current="step">Robot</button>
+        <button type="button" data-film-step>Approach</button>
+        <button type="button" data-film-step>Pickup</button>
+        <button type="button" data-film-step>Deposit</button>
+      </div>
+      <a href="#model-stage">Try the 3D demo <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
@@ -224,5 +312,5 @@ body {background:var(--ink)}
   setMotion(enabled);
 })();
 </script>
-<script type="module" src="./scene.js"></script>
+<script type="module" src="./scene.js?film=1"></script>
 </body></html>
