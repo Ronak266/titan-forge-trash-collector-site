@@ -35,6 +35,131 @@ const paper=new THREE.Mesh(paperGeometry,new THREE.MeshStandardMaterial({color:0
 const bottle=new THREE.Group();bottle.name='discarded-plastic-bottle';bottle.position.set(1.25,.2,2.85);bottle.rotation.set(0,.4,Math.PI/2);debris.add(bottle);const plastic=new THREE.MeshStandardMaterial({color:0x9bc3cb,roughness:.48,metalness:.12});cyl(.12,.53,plastic,bottle,0,0,0);cyl(.075,.12,plastic,bottle,0,.32,0);cyl(.08,.065,new THREE.MeshStandardMaterial({color:0x2369ae,roughness:.6}),bottle,0,.4,0);for(const y of [-.17,-.06,.06,.17])cyl(.126,.025,plastic,bottle,0,y,0);
 const cardboard=box(.45,.025,.31,new THREE.MeshStandardMaterial({color:0x9b6a36,roughness:1}),debris,-1.2,.035,2.6);cardboard.name='cardboard-scrap';cardboard.rotation.y=-.4;
 const gripPoint=new THREE.Vector3(0,.72,2.15),trayPoint=new THREE.Vector3(0,1.65,-1.2),dropFrom=new THREE.Vector3();let paperCollected=false;host.dataset.trashState='ready';
+
+const filmHost=document.querySelector('.film-visual');
+if(filmHost) {
+  try { installFilm(filmHost); } catch { /* The concept image remains visible. */ }
+}
+
+function installFilm(mount) {
+  const film=document.getElementById('home');
+  if(!film?.classList.contains('robot-film')) return;
+  const filmScene=new THREE.Scene();
+  const filmCamera=new THREE.PerspectiveCamera(35,1,.1,80);
+  const filmRenderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
+  filmRenderer.setPixelRatio(Math.min(1.45,devicePixelRatio));
+  filmRenderer.setClearColor(0,0);
+  filmRenderer.toneMapping=THREE.ACESFilmicToneMapping;
+  filmRenderer.toneMappingExposure=1.25;
+  filmRenderer.domElement.setAttribute('aria-hidden','true');
+
+  const filmRobot=robot.clone(true);
+  const counterpart=(source,target,object)=>{
+    if(source===object) return target;
+    for(let i=0;i<source.children.length;i++){
+      const found=counterpart(source.children[i],target.children[i],object);
+      if(found) return found;
+    }
+  };
+  const filmArm=counterpart(robot,filmRobot,arm);
+  const filmLeft=counterpart(robot,filmRobot,gripLeft);
+  const filmRight=counterpart(robot,filmRobot,gripRight);
+  const filmWheels=wheels.map(wheel=>counterpart(robot,filmRobot,wheel));
+  const filmPaper=paper.clone();
+  const filmPlatform=platform.clone();
+  filmPlatform.material=platform.material.clone();
+  filmPlatform.material.opacity=1;
+  filmScene.add(filmRobot,filmPaper,filmPlatform,bottle.clone(true),cardboard.clone());
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(3.51,.015,8,100),new THREE.MeshBasicMaterial({color:0xb5d664}));
+  rim.rotation.x=-Math.PI/2;
+  rim.position.y=-.02;
+  filmScene.add(rim,new THREE.HemisphereLight(0xe7edf1,0x34312b,2.2));
+  for(const [color,power,point] of [[0xfff6e3,4,[3,6,5]],[0x9ed1f5,3,[-4,4,-5]],[0xff8a61,1.5,[3,1,-2]]]){
+    const lamp=new THREE.DirectionalLight(color,power);
+    lamp.position.set(...point);
+    filmScene.add(lamp);
+  }
+
+  const stage=film.querySelector('.film-stage');
+  const chapters=[...film.querySelectorAll('.film-chapter')];
+  const buttons=[...film.querySelectorAll('[data-film-step]')];
+  const meter=film.querySelector('.film-meter');
+  const reduce=()=>document.documentElement.dataset.motion==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const limit=(value)=>THREE.MathUtils.clamp(value,0,1);
+  let frame=null, active=-1, visible=true, aspect=1;
+  const floorPaper=paper.position.clone();
+  const dropPosition=new THREE.Vector3();
+  const target=new THREE.Vector3();
+  const angles=[.68,.29,-.47,-1.69,-2.37];
+  const heights=[5.8,4.7,6.3,5.5,4.2];
+  const ranges=[10.4,9.4,9.5,9.2,10.2];
+  function paint(){
+    frame=null;
+    if(!visible)return;
+    const span=film.offsetHeight-stage.offsetHeight;
+    const threshold=parseFloat(getComputedStyle(stage).top)||0;
+    const p=reduce()?0:limit((threshold-film.getBoundingClientRect().top)/Math.max(1,span));
+    const segment=p*4;
+    const step=Math.min(3,Math.floor(segment));
+    const mix=segment-step;
+    const chapter=Math.min(3,Math.floor(p*4));
+    if(chapter!==active){
+      film.dataset.chapter=String(chapter);
+      chapters.forEach((item,i)=>{item.hidden=i!==chapter});
+      buttons.forEach((item,i)=>{if(i===chapter)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current')});
+      active=chapter;
+    }
+    meter.style.transform='scaleX('+p+')';
+    const t=p*9.5;
+    const move=t<1.4?smooth(0,.4,t/1.4):t>8?smooth(.4,0,(t-8)/1.5):.4;
+    filmRobot.position.z=move;
+    filmWheels.forEach(w=>{w.rotation.x=-move*1.5});
+    filmArm.rotation.x=t<2.8?smooth(0,.85,(t-1.4)/1.4):t<3.4?.85:t<4.8?smooth(.85,-.45,(t-3.4)/1.4):t<7.6?-.45:smooth(-.45,0,(t-7.6)/1.6);
+    filmArm.rotation.y=t<4.8?0:t<6.2?smooth(0,Math.PI,(t-4.8)/1.4):t<7.6?Math.PI:smooth(Math.PI,0,(t-7.6)/1.6);
+    const jaw=t<2.8?.5:t<3.4?smooth(.5,.035,(t-2.8)/.6):t<6.4?.035:smooth(.035,.5,(t-6.4)/.4);
+    filmLeft.rotation.y=-jaw;
+    filmRight.rotation.y=jaw;
+    filmRobot.updateMatrixWorld(true);
+    filmPaper.position.copy(floorPaper);
+    if(t>=3.3&&t<6.4)filmPaper.position.copy(filmArm.localToWorld(gripPoint.clone()));
+    if(t>=6.4){
+      const tray=filmRobot.localToWorld(trayPoint.clone());
+      dropPosition.set(0,2.8,-1.55).add(filmRobot.position);
+      filmPaper.position.copy(dropPosition).lerp(tray,smooth(0,1,t-6.4));
+    }
+    const angle=smooth(angles[step],angles[step+1],mix);
+    const range=smooth(ranges[step],ranges[step+1],mix)*Math.max(1,1.05/aspect);
+    filmCamera.position.set(Math.sin(angle)*range,smooth(heights[step],heights[step+1],mix),Math.cos(angle)*range);
+    target.set(0,1,0);
+    filmCamera.lookAt(target);
+    filmPlatform.material.color.setHex(chapter===1?0x6c7064:0x282c24);
+    filmRenderer.render(filmScene,filmCamera);
+  }
+  const queue=()=>{if(frame===null&&visible)frame=requestAnimationFrame(paint)};
+  const fit=()=>{
+    const w=mount.clientWidth,h=mount.clientHeight;
+    if(!w||!h)return;
+    aspect=w/h; filmCamera.aspect=aspect;
+    filmCamera.updateProjectionMatrix();
+    filmRenderer.setSize(w,h);
+    queue();
+  };
+  mount.append(filmRenderer.domElement);
+  mount.classList.add('film-rendering');
+  film.classList.add('film-ready');
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+    const offset=(parseFloat(getComputedStyle(stage).top)||0);
+    const top=window.scrollY+film.getBoundingClientRect().top-offset;
+    window.scrollTo({top:top+(film.offsetHeight-stage.offsetHeight)*(i/4+.003),behavior:reduce()?'instant':'smooth'});
+  }));
+  filmRenderer.domElement.addEventListener('webglcontextlost',()=>mount.classList.remove('film-rendering'));
+  new ResizeObserver(fit).observe(mount);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;queue()}).observe(stage);
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('forge-motion',queue);
+  fit();
+}
+
 const count=90,positions=new Float32Array(count*3);for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*13;positions[i*3+1]=Math.random()*7;positions[i*3+2]=(Math.random()-.5)*11}const pointsGeometry=new THREE.BufferGeometry();pointsGeometry.setAttribute('position',new THREE.BufferAttribute(positions,3));const sparks=new THREE.Points(pointsGeometry,new THREE.PointsMaterial({size:.018,color:0xffffff,transparent:true,opacity:.65}));scene.add(sparks);
 let wakeStart=0,wakeSeen=false,wakePhase='',wakeStage=document.getElementById('model-stage');const awakeButton=document.getElementById('robot-awaken'),restCamera=camera.position.clone();function finishWake(complete=false){wakeStart=0;renderer.cinemaGain=1;ambient.intensity=2;key.intensity=5;fill.intensity=55;sweep.intensity=0;controls.autoRotate=!reduce&&!demoStart;awakeButton.disabled=false;awakeButton.setAttribute('aria-busy','false');wakeStage.dataset.awakening='ready';if(complete){camera.position.copy(restCamera);document.getElementById('scene-status').textContent='Robot awake. Drag to inspect it, or play a collection cycle.';}}function awaken(){if(reduce||demoStart)return;wakeSeen=true;ignitionStart=0;explode=false;document.getElementById('explode').setAttribute('aria-pressed','false');document.getElementById('explode').textContent='Exploded view';wakeStart=performance.now();wakePhase='';awakeButton.disabled=true;awakeButton.setAttribute('aria-busy','true');controls.autoRotate=false;camera.position.copy(restCamera).multiplyScalar(1.22);wakeStage.dataset.awakening='silhouette';document.getElementById('scene-status').textContent='Awakening the robot: silhouette, light sweep, gripper, backlight.';}awakeButton.onclick=()=>{awaken();wakeStage.scrollIntoView({behavior:reduce?'instant':'smooth'})};let scrollOrbit=.5,scrollOrbitTarget=.5,userOrbit=false;controls.addEventListener('start',()=>{userOrbit=true;if(wakeStart)finishWake()});window.addEventListener('model-scroll',e=>{scrollOrbitTarget=e.detail});let impactPower=0;window.addEventListener('forge-impact',()=>{if(visible)impactPower=1});let ignitionStart=0,ignitionBase=-.25;const arrivalStart=performance.now();let visible=true,explode=false,explodeFactor=0,demoStart=0,partHighlight=null,lastTime=performance.now(),frameHandle;const originalMaterials=new Map();robot.traverse(m=>{if(m.isMesh)originalMaterials.set(m,m.material)});
 const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(host);resize();
