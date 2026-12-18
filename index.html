@@ -178,6 +178,74 @@ html[data-motion="off"] .film-steps,html[data-motion="off"] .film-progress{displ
   .film-steps,.film-progress{display:none!important}
 }
 </style>
+
+<style>
+/* Color and lighting for the film and the project sections below it. */
+:root{
+  --ink:#090709;--paper:#f4eeea;--red:#ff4b52;--line:#a74e5447;--muted:#cbbbbb;
+}
+body,.site-head{background:#090709}
+.site-head{border-color:#6c2830}
+.site-head nav .journal-open{color:#ffb3b4;border-color:#833a42}
+.brand-mark{color:#ff424c;border-color:#ff424c;box-shadow:0 0 15px #f4234d55}
+.progress{background:#ff4550}
+.robot-film{--film-paper:#fff3ed;--film-ink:#080607;--film-accent:#ff515a}
+.film-stage{
+  background:
+    radial-gradient(ellipse at 52% 68%,#8c1622b5 0,transparent 41%),
+    radial-gradient(ellipse at 48% 33%,#341019 0,#10080d 53%,#060506 80%);
+}
+.robot-film[data-chapter="1"] .film-stage{
+  color:var(--film-paper);
+  background:radial-gradient(ellipse at 46% 68%,#a52533a0,transparent 46%),#090609;
+}
+.robot-film[data-chapter="2"] .film-stage{
+  background:radial-gradient(ellipse at 57% 49%,#971b28 0,#360a14 32%,#080507 75%);
+}
+.robot-film[data-chapter="3"] .film-stage{
+  background:radial-gradient(ellipse at 45% 72%,#6a1721 0,#200a12 45%,#060506 77%);
+}
+.film-stage::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(0deg,#040304 0%,transparent 22%,transparent 78%,#050405 100%),
+    linear-gradient(90deg,#050405c2,transparent 26%,transparent 74%,#050405c2);
+}
+.film-stage::after{
+  content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:.24;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#1607124d 4px);
+}
+.film-copy{z-index:2}
+.film-kicker,[data-chapter="1"] .film-kicker{color:#ff8589}
+.film-chapter h1,.film-chapter h2{
+  font-family:"Bahnschrift Condensed","Arial Narrow",Bahnschrift,sans-serif;
+  font-size:clamp(3rem,6vw,8.25rem);line-height:.86;letter-spacing:-.034em;
+  text-transform:uppercase;text-shadow:0 9px 40px #030203bf;
+}
+.film-chapter > p{color:#eddbd8;text-shadow:0 2px 12px #050305}
+.film-rail{background:#0e090df2;border-color:#8e3741;color:#fff2ed}
+.film-rail a{color:#ffb4b8}
+.film-steps button{color:#f5ddd9}
+.film-steps button:hover,.film-steps button[aria-current]{background:#ba182b;color:#fff7f3}
+.film-progress{background:#7b2739}
+.film-meter{background:linear-gradient(90deg,#630d1b,#ff5962);box-shadow:0 0 11px #df2543}
+.collection-cycle,.paper{
+  background:#151014;color:#f4eeea;--red:#ff6870;--line:#a74e545b;
+}
+.collection-cycle .cycle-steps li{border-color:#a74e546d}
+.cycle-index,.cycle-heading span{color:#ff959a}
+.field-record{border-left-color:#962b3d}
+.lab{background:radial-gradient(ellipse at 52% 49%,#4b1823,#0b080b 72%)}
+.lab-scene,.works .project-art{border-color:#8d3b484f}
+.primary,.demo-controls #play-demo{background:#ae1b31;color:#fff8f5;border-color:#ed475b}
+.demo-controls #play-demo:hover{background:#c4273e}
+.works,.crew,footer{background:#110c10}
+.crew .team-photo-placeholder{background:linear-gradient(150deg,#38131d,#140c12 64%);color:#ff9297;border-color:#90394778}
+@media(max-width:620px){
+  .film-chapter h1,.film-chapter h2{font-size:clamp(2.45rem,10vw,4.4rem)}
+  .film-stage::before{background:linear-gradient(0deg,#050304 0%,transparent 29%,transparent 73%,#050304c7 100%)}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#mission">Skip to project</a>
@@ -312,5 +380,5 @@ html[data-motion="off"] .film-steps,html[data-motion="off"] .film-progress{displ
   setMotion(enabled);
 })();
 </script>
-<script type="module" src="./scene.js?film=1"></script>
+<script type="module" src="./scene.js?film=red"></script>
 </body></html>
