@@ -489,6 +489,60 @@ html[data-director=on] .tf-director-frame::before,html[data-director=on] .tf-dir
 @media(prefers-reduced-motion:reduce){.tf-feature-film{display:none!important}}
 @media print{.tf-feature-film{display:none!important}}
 </style>
+<link rel="preload" href="./assets/ink-street.webp" as="image"><style id="tf-ink-cinema">@font-face{font-family:ForgeHand;src:url('./assets/ForgeHand.ttf') format('truetype');font-display:swap;font-weight:700}
+:root{--ink-paper:#f4decd;--ink-red:#e63d43;--ink-blue:#15273a}
+/* Original graphic-novel look: ink black, oxidized red, and midnight navy. */
+#og-intro .og-image{background:linear-gradient(90deg,#09070bc7,transparent 90%),linear-gradient(0deg,#08070b5e,transparent 35%),url('./assets/ink-street.webp') center/cover!important;filter:none!important}
+#og-intro .og-title h2{color:#f4decd;font-style:italic;transform:skewX(-5deg);letter-spacing:-.02em;text-shadow:4px 5px 0 #0d0b12}
+#og-intro .og-title h2 span{color:#f04548}
+#og-intro .og-title p{font-family:ForgeHand,cursive;font-size:clamp(24px,3vw,46px);letter-spacing:0;text-transform:none;color:#f6d8c5}
+.tf-noir-render{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:-3;object-fit:cover}
+.tf-feature-film.graphic .tf-noir-render{display:block}
+.tf-feature-film.graphic .tf-cine-plate,.tf-feature-film.graphic .tf-cine-secondary{display:none}
+.tf-feature-film{background:#090a10}
+.tf-feature-film .tf-cine-plate img.active{transform:translate3d(calc(var(--cine-pan)*1.5vw),calc(var(--cine-vertical)*1vh),0) scale(calc(var(--cine-zoom) + var(--score-bass)*.018)) rotate(calc(var(--cine-progress)*-1.3deg));will-change:transform}
+.tf-feature-film .tf-cine-grade{background:linear-gradient(90deg,#090a10b0 0%,#090a1052 28%,transparent 65%),linear-gradient(0deg,#090a10be 0%,transparent 52%)}
+.tf-feature-film.graphic .tf-cine-grade{background:linear-gradient(0deg,#07070b72,transparent 40%),linear-gradient(90deg,#09070b44,transparent 48%)}
+.tf-feature-film .tf-cine-grain{background:repeating-linear-gradient(135deg,#0903130e 0 1px,transparent 1px 4px);opacity:.42;box-shadow:inset 0 0 2.4vw #07040a68}
+.tf-feature-film .tf-cine-light{opacity:calc(.025 + var(--score-glow)*.17);mix-blend-mode:screen}
+.tf-cine-heading{font:400 clamp(3.3rem,min(11vw,15vh),11rem)/.83 ForgeCinema,Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink-paper);filter:drop-shadow(3px 4px 0 #090a10);font-style:italic;transform:rotate(-3deg) skewX(-4deg);transform-origin:left bottom}
+.tf-cine-heading span + span{color:var(--ink-red)}
+.tf-cine-heading span{padding:.025em .08em .035em}
+.tf-cine-content{bottom:19vh;left:8vw;gap:8px;max-width:54vw}
+.tf-cine-caption{color:var(--ink-paper);font:700 clamp(20px,2.85vw,42px)/1.1 ForgeHand,cursive;letter-spacing:0;text-shadow:2px 3px 1px #0a0b0c}
+.tf-feature-film[data-layout=poster] .tf-cine-content{left:8vw;right:8vw;max-width:none;align-items:center;text-align:center;bottom:25vh}
+.tf-feature-film[data-layout=poster] .tf-cine-heading{font:400 clamp(6rem,min(17vw,24vh),17rem)/.77 ForgeCinema,Impact,sans-serif;font-style:italic;letter-spacing:-.04em;transform:rotate(-5deg) skewX(-6deg);filter:drop-shadow(5px 7px 0 #160d15)}
+.tf-feature-film[data-layout=poster] .tf-cine-heading span+span{color:#f04448}
+.tf-feature-film[data-layout=poster] .tf-cine-caption{font:700 clamp(20px,3vw,40px)/1.3 ForgeHand,cursive;letter-spacing:0;text-transform:none}
+.tf-feature-film[data-layout=poster] .tf-cine-grade{background:linear-gradient(0deg,#070408a0,transparent 50%),radial-gradient(ellipse at 48% 48%,#0a091033,#08070d96)}
+.tf-feature-film[data-layout=right] .tf-cine-content{right:8vw;left:auto;max-width:53vw;bottom:27vh}
+.tf-feature-film[data-layout=right] .tf-cine-heading{transform-origin:right bottom;transform:rotate(-6deg) skewX(-4deg)}
+.tf-feature-film[data-layout=target] .tf-cine-content,.tf-feature-film[data-layout=split] .tf-cine-content{max-width:43vw;bottom:22vh}
+.tf-feature-film[data-layout=target] .tf-cine-heading,.tf-feature-film[data-layout=split] .tf-cine-heading{font-size:clamp(3rem,min(9vw,13vh),9rem)}
+.tf-feature-film[data-layout=split] .tf-cine-secondary{inset:0 0 0 48%;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);border:none;border-left:3px solid #bd3637}
+.tf-feature-film[data-layout=split] .tf-cine-plate{right:20%}
+.tf-feature-film[data-layout=prologue] .tf-cine-caption{font:700 clamp(22px,3vw,40px)/1.4 ForgeHand,cursive;letter-spacing:0;text-transform:none}
+.tf-feature-film[data-layout=prologue] .tf-cine-content{bottom:24vh}
+.tf-feature-film[data-layout=silent] .tf-cine-grade{background:linear-gradient(0deg,#08070c65,transparent 50%)}
+.tf-cine-label{font-size:10px;letter-spacing:.11em;color:#f8d3c0;top:6vh}
+.tf-cine-ink{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(109deg,transparent 0%,#0a091315 48%,#07070a74 49%,transparent 51%);opacity:calc((1 - var(--cine-reveal))*0.7);mix-blend-mode:multiply}
+.tf-director-hud{background:linear-gradient(0deg,#080910ed,transparent);padding-bottom:22px}
+.tf-director-scene{font-family:ForgeCinema,Impact,sans-serif;letter-spacing:.08em}
+.tf-director-credit{background:linear-gradient(90deg,#0b0c1488,#0a0b11c0),url('./assets/ink-dawn.webp') center/cover}
+.tf-director-credit strong{font-style:italic;transform:rotate(-5deg) skewX(-5deg);text-shadow:6px 8px 0 #150c15}
+.tf-director-credit p{font-family:ForgeHand,cursive;font-size:clamp(18px,2.3vw,34px);letter-spacing:0;text-transform:none}
+@media(max-width:700px){
+.tf-cine-content,.tf-feature-film[data-layout=target] .tf-cine-content,.tf-feature-film[data-layout=split] .tf-cine-content,.tf-feature-film[data-layout=right] .tf-cine-content{max-width:85vw;bottom:22vh;left:6vw;right:auto;align-items:flex-start;text-align:left}
+.tf-cine-heading,.tf-feature-film[data-layout=target] .tf-cine-heading,.tf-feature-film[data-layout=split] .tf-cine-heading{font-size:clamp(3.3rem,16vw,6.5rem)}
+.tf-feature-film[data-layout=poster] .tf-cine-heading{font-size:clamp(5rem,23vw,10rem)}
+.tf-feature-film[data-layout=poster] .tf-cine-content{align-items:center;bottom:30vh;left:6vw;right:6vw;max-width:88vw}
+.tf-feature-film[data-layout=split] .tf-cine-secondary{inset:0 0 45% 40%;clip-path:polygon(19% 0,100% 0,100% 100%,0 100%)}
+.tf-feature-film[data-layout=split] .tf-cine-plate{right:0}
+.tf-feature-film[data-layout=right] .tf-cine-heading{transform-origin:left}
+.tf-cine-label{top:5vh;right:5vw;font-size:9px}
+.tf-noir-render{object-fit:cover}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#mission">Skip to project</a>
@@ -631,13 +685,14 @@ html[data-director=on] .tf-director-frame::before,html[data-director=on] .tf-dir
 
 
 <div class="tf-feature-film" aria-hidden="true">
+<canvas class="tf-noir-render" aria-hidden="true"></canvas><div class="tf-cine-ink"></div>
   <div class="tf-cine-plate">
-    <img data-cine-plate="street" src="./assets/cinema-street.webp" alt="" decoding="async" fetchpriority="high">
-    <img data-cine-plate="litter" src="./assets/cinema-litter.webp" alt="" decoding="async">
-    <img data-cine-plate="forge" src="./assets/cinema-forge.webp" alt="" decoding="async">
-    <img data-cine-plate="dawn" src="./assets/cinema-dawn.webp" alt="" decoding="async">
+    <img data-cine-plate="street" src="./assets/ink-street.webp" alt="" decoding="async" fetchpriority="high">
+    <img data-cine-plate="litter" src="./assets/ink-litter.webp" alt="" decoding="async">
+    <img data-cine-plate="forge" src="./assets/ink-forge.webp" alt="" decoding="async">
+    <img data-cine-plate="dawn" src="./assets/ink-dawn.webp" alt="" decoding="async">
   </div>
-  <div class="tf-cine-secondary"><img src="./assets/cinema-litter.webp" alt="" decoding="async"></div>
+  <div class="tf-cine-secondary"><img src="./assets/ink-litter.webp" alt="" decoding="async"></div>
   <div class="tf-cine-grade"></div><div class="tf-cine-light"></div><div class="tf-cine-grain"></div>
   <div class="tf-cine-reticle"></div>
   <div class="tf-cine-content"><h2 class="tf-cine-heading"><span><b></b></span><span><b></b></span></h2><p class="tf-cine-caption"></p></div>
@@ -795,7 +850,187 @@ html[data-director=on] .tf-director-frame::before,html[data-director=on] .tf-dir
   addEventListener('scroll',request,{passive:true});addEventListener('resize',request);addEventListener('forge-motion',request);request();
 })();
 </script>
+<script id="tf-noir-renderer">
+(()=>{
+'use strict';
+const canvas=document.querySelector('.tf-noir-render'),overlay=document.querySelector('.tf-feature-film');
+if(!canvas||!overlay)return;
+const c=canvas.getContext('2d',{alpha:false});if(!c)return;
+const root=document.documentElement,PI=Math.PI,TAU=PI*2;
+const V=(x=0,y=0,z=0)=>[x,y,z], add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,n)=>a.map(v=>v*n),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1));
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,p)=>a+(b-a)*p,sm=p=>p*p*(3-2*p),rad=p=>p*PI/180;
+const P={black:'#090b10',navy:'#101d2b',ink:'#16131b',deep:'#391a22',red:'#b52b35',hot:'#ed4244',light:'#f4dcca',blue:'#234456',road:'#24212a',grey:'#62646a'};
+let seed=8823;function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+let W=0,H=0,faces=[],lastFrame=-1,sceneName='',city=[],furniture=[],mesh=[],scraps=[];
+const side=(a,b,d)=>[a,b,d,b,b,a];
+function face(v,color,outline=false){faces.push({v,color,outline})}
+function box(x,y,z,w,h,d,col=P.ink,edge=P.red,top=P.deep,rotation=0,outline=false){
+ const s=Math.sin(rotation),q=Math.cos(rotation),v=(a,b,e)=>[x+a*q+e*s,y+b,z+e*q-a*s];
+ let a=v(-w/2,0,-d/2),b=v(w/2,0,-d/2),u=v(w/2,h,-d/2),k=v(-w/2,h,-d/2),e=v(-w/2,0,d/2),f=v(w/2,0,d/2),g=v(w/2,h,d/2),j=v(-w/2,h,d/2);
+ face([a,b,u,k],col,outline);face([b,f,g,u],edge,outline);face([f,e,j,g],col,outline);face([e,a,k,j],edge,outline);face([k,u,g,j],top,outline);face([a,e,f,b],P.black,outline);
+}
+function cylinder(center,axis,r,length,col=P.black,rim=P.red,n=16,spin=0){
+ let d=unit(axis),a=unit(cross(d,Math.abs(d[1])>.95?[1,0,0]:[0,1,0])),b=cross(d,a);
+ let ends=[add(center,mul(d,-length/2)),add(center,mul(d,length/2))];
+ let rings=ends.map(e=>Array.from({length:n},(_,i)=>{let angle=TAU*i/n+spin;return add(e,add(mul(a,r*Math.cos(angle)),mul(b,r*Math.sin(angle))))}));
+ face([...rings[0]].reverse(),col,true);face(rings[1],col,true);
+ for(let i=0;i<n;i++){let j=(i+1)%n;face([rings[0][i],rings[1][i],rings[1][j],rings[0][j]],i%3===0?rim:col,true)}
+}
+function beam(a,b,r,color=P.red,edge=P.deep){let d=sub(b,a);cylinder(mul(add(a,b),.5),d,r,Math.hypot(...d),color,edge,8)}
+function flat(x,z,w,d,col,y=.025){face([[x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2]],col)}
+function litter(x,z,t=0,kind=0,y=.08){
+ if(kind===0){cylinder([x,y+.15,z],[.8,.05,.4],.17,.45,P.hot,P.light,9,t);cylinder([x+.19,y+.16,z+.09],[.8,.05,.4],.14,.035,P.light,P.grey,9,t)}
+ else if(kind===1){let a=[x-.3,y,z-.2],b=[x+.25,y+.04,z-.26],d=[x+.31,y,z+.22],e=[x-.25,y+.02,z+.18],o=[x+.02,y+.2,z];face([a,b,o],P.light,true);face([b,d,o],P.grey,true);face([d,e,o],P.red,true);face([e,a,o],P.light,true)}
+ else {cylinder([x,y+.12,z],[.6,.02,.8],.12,.65,P.blue,P.light,7,t);cylinder([x+.2,y+.15,z+.26],[.6,.02,.8],.07,.10,P.hot,P.light,8,t)}
+}
+function generateCity(){
+ seed=12387;faces=[];
+ flat(0,-26,30,112,P.road,-.07);
+ flat(0,-26,9,112,'#161821',-.025);
+ flat(-5.25,-26,1.6,112,'#4b222a',.03);flat(5.25,-26,1.6,112,'#4b222a',.03);
+ for(let z=-82;z<31;z+=4.7){flat(0,z,.13,1.7,'#b05443');flat(-4.25,z,.08,4.42,'#c7363f');flat(4.25,z,.08,4.42,'#c7363f')}
+ for(let sign of [-1,1]){
+  for(let j=0;j<17;j++){
+   let z=25-j*6.3, w=4+rand()*3.8,d=4.7+rand(),h=5+rand()*18,x=sign*(6.1+w/2);
+   const wall=j%3===0?'#311820':'#171725',edge=j%4===0?'#8b3038':'#401f29',top='#251c27';
+   box(x,0,z,w,h,d,wall,edge,top);
+   // Thin vertical ribs, floor plates and industrial fenestration.
+   const xx=sign*(6.07);for(let i=0;i<Math.floor(h/2.15);i++){
+     const fy=.85+i*2.15;for(let a=0;a<3;a++){
+      if(rand()<.19)continue;
+      let zz=z-d*.31+a*d*.31;
+      face([[xx,fy,zz-.47],[xx,fy,zz+.47],[xx,fy+1.12,zz+.47],[xx,fy+1.12,zz-.47]],rand()<.17?'#bc473e':rand()<.35?'#586171':'#0a1019');
+     }
+     face([[xx-sign*.015,fy-.16,z-d/2],[xx-sign*.015,fy-.16,z+d/2],[xx-sign*.015,fy-.09,z+d/2],[xx-sign*.015,fy-.09,z-d/2]],'#71313a');
+   }
+   if(j%3===0){box(sign*5.25,0,z,.14,4.8,.14,P.black,P.grey,P.red);beam([sign*5.25,4.75,z],[sign*3.95,4.75,z],.045,P.ink,P.red);box(sign*3.85,4.6,z,.46,.14,.3,P.red,P.hot,P.light)}
+   if(j%4===1){box(sign*(7.5),h,z,.35,2.6,.35,P.black,P.red,P.deep);box(sign*(7.5),h+2.4,z,1.2,.13,.25,P.red,P.ink,P.red)}
+  }
+ }
+ for(let j=0;j<20;j++){let x=rand()*48-24,z=-85-rand()*25,h=9+rand()*22;box(x,0,z,3+rand()*4,h,3.8,P.navy,P.deep,P.ink)}
+ // Suspended cables, ink-dark road shadows.
+ for(let j=0;j<10;j++){let z=18-j*10;beam([-6.0,6.2,z],[0,4.4,z-.7],.025,P.black,P.black);beam([0,4.4,z-.7],[6,6.3,z],.025,P.black,P.black)}
+ city=faces;faces=[];
+ for(let j=0;j<38;j++){let x=(rand()-.5)*7.5,z=rand()*83-71; scraps.push([x,z,Math.floor(rand()*3)])}
+}
+generateCity();
+function robot(t,mode){
+ let arm=mode==='grip'?sm(clamp(t*1.3)):mode==='lift'?1-sm(t):mode==='mechanism'?(.5+.5*Math.sin(t*TAU)):0.22;
+ const z=mode==='drive'?lerp(-1.8,1.5,t):0;
+ const px=0;
+ // A flat ambient contact shadow, then a fully dimensional chassis.
+ flat(px,z,3.7,4.3,'#15121a',.033);
+ for(const sx of [-1,1])for(const zz of [-1.15,1.15]){
+  let x=sx*1.23,y=.56,zz1=zz+z,spin=(mode==='drive'?t*10:t*.8);
+  cylinder([x,y,zz1],[1,0,0],.57,.54,P.black,'#36333e',20,spin);
+  cylinder([x+sx*.29,y,zz1],[1,0,0],.36,.06,P.red,P.hot,18,spin);
+  cylinder([x+sx*.33,y,zz1],[1,0,0],.25,.055,P.ink,P.grey,16,spin);
+  cylinder([x+sx*.36,y,zz1],[1,0,0],.076,.06,P.light,P.red,10,spin);
+  for(let i=0;i<12;i++){
+   let a=i*TAU/12+spin;
+   cylinder([x+sx*.36,y+Math.sin(a)*.18,zz1+Math.cos(a)*.18],[1,0,0],.025,.02,P.light,P.grey,5,0);
+  }
+ }
+ box(0,.49,z,2.04,.5,3.02,P.black,P.deep,P.road,0,true);
+ box(0,.95,z,2.02,.10,3.14,P.red,P.red,P.hot,0,true);
+ box(0,1.05,z-.64,1.84,.72,1.62,P.deep,P.red,'#26212a',0,true);
+ box(0,1.76,z-.64,1.94,.08,1.7,P.ink,P.hot,P.red,0,true);
+ // Onboard tray, four wall plates, fasteners and actual arm linkage.
+ box(0,1.13,z+.78,1.82,.11,1.08,P.ink,P.red,P.deep,0,true);
+ box(-.84,1.15,z+.78,.12,.45,1.14,P.red,P.deep,P.hot,0,true);
+ box(.84,1.15,z+.78,.12,.45,1.14,P.red,P.deep,P.hot,0,true);
+ box(0,1.15,z+1.3,1.8,.45,.09,P.deep,P.red,P.hot,0,true);
+ box(0,1.15,z+.27,1.8,.45,.09,P.deep,P.red,P.hot,0,true);
+ box(0,1.9,z-.85,.53,.41,.53,P.black,P.red,P.road,0,true);
+ const a=[0,2.2,z-.85],b=[0,2.92-1.04*arm,z+.42],d=[0,2.55-1.89*arm,z+1.78+.24*arm];
+ for(let side of [-1,1]){const off=[side*.25,0,0];beam(add(a,off),add(b,off),.12,P.red,P.hot);beam(add(b,off),add(d,off),.09,P.ink,P.red);cylinder(add(b,off),[1,0,0],.19,.1,P.deep,P.hot,12);cylinder(add(a,off),[1,0,0],.19,.12,P.black,P.light,12)}
+ beam(a,b,.08,P.ink,P.light);beam(b,d,.07,P.red,P.hot);
+ box(0,d[1]-.13,d[2],.58,.25,.27,P.red,P.ink,P.light,0,true);
+ for(const sx of [-1,1]){
+  let s=.28-(mode==='grip'?arm*.07:0),p=[sx*s,d[1]-.02,d[2]+.06],q=[sx*(s+.12),d[1]-.14,d[2]+.39],r=[sx*(s-.065),d[1]-.32,d[2]+.66];
+  beam(p,q,.065,P.ink,P.hot);beam(q,r,.075,P.deep,P.red);beam(r,[sx*(s-.10),d[1]-.31,d[2]+.73],.055,P.red,P.light)
+ }
+ // Camera and sensor details. The model is an original visual concept, not a measured CAD model.
+ box(0,1.85,z+.0,.44,.26,.33,P.black,P.red,P.deep,0,true);cylinder([0,1.98,z+.19],[0,0,1],.105,.10,P.blue,P.light,16);
+ for(let i=0;i<8;i++)box(-.71+i*.2,.85,z+1.56,.095,.045,.025,i%2?P.black:P.red,P.deep,P.hot);
+ if(mode==='lift')litter(0,d[2]+.5,0,0,Math.max(.04,d[1]-.36));
+}
+function projection(cam,target,roll,fov){
+ const f=unit(sub(target,cam)),r=unit(cross([0,1,0],f)),u=cross(f,r);
+ const cr=Math.cos(roll),sr=Math.sin(roll),focal=H*.5/Math.tan(fov*.5);
+ return {point(p){let d=sub(p,cam),x=dot(d,r),y=dot(d,u),z=dot(d,f);return [x*cr-y*sr,x*sr+y*cr,z]},screen(p){return[W*.5+p[0]*focal/p[2],H*.5-p[1]*focal/p[2]]}};
+}
+function clip(poly,near=.22){
+ const dst=[];for(let i=0;i<poly.length;i++){let a=poly[i],b=poly[(i+1)%poly.length],ay=a[2]>=near,by=b[2]>=near;if(ay)dst.push(a);if(ay!==by){let s=(near-a[2])/(b[2]-a[2]);dst.push(a.map((v,j)=>lerp(v,b[j],s)))}}return dst;
+}
+function drawFaces(list,project){
+ let sorted=[];for(const f of list){
+  let points=clip(f.v.map(project.point));if(points.length<3)continue;
+  let depth=points.reduce((s,p)=>s+p[2],0)/points.length;let pp=points.map(project.screen);if(pp.every(p=>p[0]<-5)||pp.every(p=>p[0]>W+5)||pp.every(p=>p[1]<-5)||pp.every(p=>p[1]>H+5))continue;
+  sorted.push({pp,depth,color:f.color,outline:f.outline});
+ }
+ sorted.sort((a,b)=>b.depth-a.depth);
+ for(const f of sorted){c.beginPath();c.moveTo(...f.pp[0]);for(let i=1;i<f.pp.length;i++)c.lineTo(...f.pp[i]);c.closePath();c.fillStyle=f.color;c.fill();c.strokeStyle=f.outline?'#100c13':f.color;c.lineWidth=f.outline?Math.max(.65,Math.min(1.7,W/900)):.6;c.stroke()}
+}
+function paper(t,theme,diskX=.64,diskY=.39,diskR=.28){
+ let colors=theme==='red'?['#9e2832','#e94643','#471a28']:theme==='dawn'?['#3b2932','#bc3b36','#100e17']:['#101b2d','#243443','#100b14'];
+ let g=c.createLinearGradient(0,0,W*.25,H);g.addColorStop(0,colors[0]);g.addColorStop(.72,colors[1]);g.addColorStop(1,colors[2]);c.fillStyle=g;c.fillRect(0,0,W,H);
+ if(diskR){c.fillStyle=theme==='red'?'#eac9b0':theme==='dawn'?'#eea75e':'#c42d37';c.beginPath();c.arc(W*diskX,H*diskY,H*diskR,0,TAU);c.fill();}
+}
+function texture(t,hit,kind){
+ // Moving rain, paper scratches and long ink streaks. No full-screen flash.
+ let rs=seed;seed=1839;let s=H/720;
+ for(let i=0;i<120;i++){let x=(rand()*W+t*(kind==='drive'?150:17))%W,y=(rand()*H+t*60)%H,len=(rand()*18+2)*s;c.strokeStyle=i%8===0?'#eabe9d38':'#05070e28';c.lineWidth=rand()*1.3+.4;c.beginPath();c.moveTo(x,y);c.lineTo(x-2.7*s,y+len);c.stroke()}
+ for(let i=0;i<680;i++){let x=rand()*W,y=rand()*H;c.fillStyle=i%3?'#09091126':'#f7bea11d';c.fillRect(x,y,rand()*2.5+.4,rand()*2+.25)}
+ if(kind==='drive'||kind==='street'){for(let i=0;i<18;i++){let yy=H*(.58+rand()*.39);let x=rand()*W,l=rand()*W*.18;c.strokeStyle='#d43b3e35';c.lineWidth=1.5;c.beginPath();c.moveTo(x,yy);c.lineTo(x+l,yy-3);c.stroke()}}
+ if(hit>.2){c.strokeStyle='rgba(231,66,68,'+(hit*.16)+')';c.lineWidth=H*.012;c.strokeRect(2,2,W-4,H-4)}
+ seed=rs;
+}
+function ground(t,theme){
+ flat(0,0,140,140,theme==='red'?'#221820':'#151820',-.09);
+ for(let i=-14;i<15;i++){flat(i*2,0,.022,42,'#6d303660',-.05);flat(0,i*2,42,.022,'#6d303660',-.05)}
+ for(let i=0;i<12;i++){let x=(Math.sin(i*91)*.5+.5)*11-5.5,z=(Math.sin(i*67)*.5+.5)*11-5.5;if(Math.abs(x)>1.9||Math.abs(z)>2.4)litter(x,z,t,i%3)}
+}
+function shot(kind,t,p,hit){
+ let cam,target,roll=0,fov=rad(55),theme='navy',diskX=.67,diskY=.35,diskR=.29,collection=[];
+ faces=[];
+ const n=sm(clamp(p)),wobble=hit*.007;
+ if(kind==='street'||kind==='tower'||kind==='skyline'||kind==='drive'){
+  theme=kind==='tower'?'red':kind==='skyline'?'dawn':'navy';
+  if(kind==='street'){cam=[lerp(-2.8,-.4,n),lerp(.72,1.6,n),lerp(20,6,n)];target=[.5,3.3,-31];roll=lerp(-.12,-.035,n)}
+  if(kind==='tower'){cam=[lerp(-1.9,1.7,n),.48,lerp(13,6,n)];target=[1.4,lerp(14,20,n),-12];roll=lerp(.32,-.19,n);diskX=.48;diskY=.3;diskR=.31}
+  if(kind==='skyline'){cam=[lerp(-28,-14,n),lerp(15,10,n),27];target=[0,9,-47];roll=-.08;diskX=.76;diskY=.34;diskR=.37}
+  if(kind==='drive'){cam=[lerp(-4.9,-3.2,n),lerp(.7,1.9,n),lerp(5.6,2.8,n)];target=[.45,1.5,lerp(-.8,1.3,n)];roll=-.09;robot(n,'drive');diskX=.77;diskY=.24}
+  collection=city.concat(faces);faces=[];for(let i=0;i<scraps.length;i++){let x=scraps[i];if(Math.abs(x[1]-cam[2])<28)litter(x[0],x[1],t,x[2])}collection=collection.concat(faces);
+ }else{
+  theme=kind==='grip'||kind==='wheel'?'red':kind==='final'?'dawn':'navy';diskR=kind==='wheel'?0:.39;diskX=kind==='final'?.53:.71;diskY=.43;
+  ground(t,theme);
+  if(kind==='grip'){cam=[lerp(3.1,2.1,n),lerp(.95,.7,n),lerp(5.2,4.7,n)];target=[0,.85,2.0];roll=lerp(.17,.07,n);robot(n,'grip');litter(.07,2.62,t,0)}
+  else if(kind==='lift'){cam=[-3.8,lerp(1.4,3.1,n),lerp(3.6,2.8,n)];target=[0,1.65,1.0];roll=-.12;robot(n,'lift')}
+  else if(kind==='wheel'){cam=[lerp(2.9,3.12,n),.65,lerp(2.1,1.05,n)];target=[1.0,.65,1.15];roll=-.19;fov=rad(49);robot(n,'mechanism')}
+  else if(kind==='overhead'){cam=[lerp(1.9,-1.2,n),lerp(8,6.5,n),lerp(3.5,1.55,n)];target=[.2,.6,.4];roll=lerp(.25,-.17,n);robot(n,'mechanism')}
+  else if(kind==='debris'){cam=[lerp(1.5,-1.2,n),lerp(.48,1.0,n),lerp(4.3,3.7,n)];target=[.15,.1,.6];roll=.16;fov=rad(44);for(let i=0;i<7;i++)litter(Math.sin(i*3)*.8,Math.cos(i*7)*.9,n,i%3);diskR=0}
+  else{let a=lerp(-.77,-.36,n);if(kind==='final')a=lerp(.75,.4,n);cam=[Math.sin(a)*6.5,lerp(2.15,1.1,n),Math.cos(a)*6.5];target=[.0,1.42,.25];roll=lerp(-.13,.04,n);robot(n,'mechanism')}
+  collection=faces;
+ }
+ paper(t,theme,diskX,diskY,diskR);drawFaces(collection,projection(cam,target,roll+wobble,fov));
+ // Film print vignette and scratches, projected shapes remain high contrast.
+ const g=c.createRadialGradient(W*.53,H*.47,H*.28,W*.53,H*.47,Math.max(W,H)*.69);g.addColorStop(0,'#00000000');g.addColorStop(1,'#05030b80');c.fillStyle=g;c.fillRect(0,0,W,H);
+ texture(t,hit,kind);
+}
+function resize(){const ratio=Math.min(devicePixelRatio||1,1.25),w=Math.min(1450,Math.max(360,Math.round(innerWidth*ratio))),h=Math.min(1000,Math.max(360,Math.round(innerHeight*ratio)));if(w!==W||h!==H){canvas.width=W=w;canvas.height=H=h}}
+window.tfGraphicCinema={render(kind,t,p){
+ if(!kind){overlay.classList.remove('graphic');return}
+ overlay.classList.add('graphic');
+ resize();const frame=Math.floor(t*30);if(frame===lastFrame&&sceneName===kind)return;lastFrame=frame;sceneName=kind;
+ const hit=parseFloat(root.style.getPropertyValue('--score-hit'))||0;
+ shot(kind,t,clamp(p),hit);
+},clear(){overlay.classList.remove('graphic');lastFrame=-1}};
+})();
+
+</script>
 <script id="tf-director-engine">
+
 (()=>{
   'use strict';
   const shots=[[0,"#og-intro",0,0,"The opening","curtain"],[4.16,".tf-noir",0,0.8,"The streets","side"],[10.04,"#home",0.012,0.215,"The machine","shutter"],[13.12,"#home",0.264,0.465,"Approach","shutter"],[16.84,"#home",0.514,0.715,"Grip & lift","shutter"],[20.56,"#home",0.764,0.955,"Deposit","shutter"],[23.96,".tf-motion-stage",0.05,0.93,"Waste in motion","side"],[27.36,".tf-editorial",0.02,0.3,"See the waste","curtain"],[31.68,".tf-editorial",0.35,0.63,"Track the target","shutter"],[35.4,".tf-editorial",0.685,0.96,"Clean the streets","side"],[39.72,".tf-premiere",0.02,0.22,"Vision first","curtain"],[42.52,".tf-premiere",0.265,0.47,"Think faster","shutter"],[45.48,".tf-premiere",0.515,0.72,"Grip precisely","shutter"],[49.32,".tf-premiere",0.765,0.96,"Leave no waste","curtain"],[53.64,".tf-sculpture-stage",0.06,0.95,"Materials","side"],[57.36,"#collection-cycle",0,1,"Collection cycle","curtain"],[62,"#mission",0,1,"Our purpose","side"],[66.96,"#model-stage",0,0.75,"Prototype","curtain"],[73.76,"#machine",0,1,"The engineering","side"],[79.32,"#command-center",0,1,"Mission control","shutter"],[84.28,"#journey",0,1,"The journey","curtain"],[90.76,"#crew",0,1,"The team","side"],[96.64,".faq",0,1,"Project questions","curtain"],[103.12,"footer",0,1,"The final frame","side"]];
@@ -816,7 +1051,7 @@ html[data-director=on] .tf-director-frame::before,html[data-director=on] .tf-dir
   const filmTitle=[...filmOverlay.querySelectorAll('.tf-cine-heading b')];
   const filmCaption=filmOverlay.querySelector('.tf-cine-caption'),filmLabel=filmOverlay.querySelector('.tf-cine-label');
   const filmSecondary=filmOverlay.querySelector('.tf-cine-secondary img');
-  const filmCues=[[0,1.72,"street","prologue","","","Silver Oaks International School","","",1.01,1.07],[1.72,4.16,"street","poster","TITAN","FORGE","Mini Garbage Collector","","",1.06,1.14],[4.16,5.4,"street","wide","THE","STREETS","After dark","","",1.04,1.2],[5.4,6.64,"litter","silent","","","","","",1.06,1.27],[6.64,8.8,"street","right","LEFT","BEHIND","Every day, litter gathers on our streets.","","",1.27,1.12],[8.8,10.04,"forge","wide","A MACHINE","RISES","Concept visualization","","",1.08,1.15],[23.96,26.12,"litter","split","EVERY","PIECE","Paper. Plastic. Packaging.","street","",1.05,1.17],[26.12,27.36,"litter","silent","","","","","",1.28,1.4],[27.36,30.48,"litter","target","SEE THE","WASTE","Identify small pieces of dry litter.","","",1.1,1.19],[30.48,31.68,"street","silent","","","","","",1.22,1.35],[31.68,35.4,"litter","right","TRACK THE","TARGET","Align the mechanism with the litter.","","",1.12,1.32],[35.4,38.8,"dawn","wide","CLEAN THE","STREETS","A cleaner shared space.","","",1.02,1.13],[38.8,39.72,"forge","silent","","","Concept visualization","","",1.02,1.1],[40.36,42.52,"forge","target","VISION","FIRST","Camera / environment awareness","","Concept visualization",1.08,1.23],[42.52,45.48,"forge","split","THINK","FASTER","AI-assisted litter recognition","litter","Concept visualization",1.05,1.16],[47.28,49.32,"forge","right","GRIP.","LIFT.","The collection mechanism","","Concept visualization",1.2,1.08],[49.32,51.48,"dawn","wide","LEAVE","NO WASTE.","The mission","","",1.05,1.15],[51.48,53.64,"litter","silent","","","","","",1.15,1.32],[53.64,57.36,"litter","split","WASTE","IS REAL.","Paper / plastic / foil","dawn","",1.05,1.14],[103.12,105.2,"dawn","silent","","","","","",1.02,1.13]];
+  const filmCues=[[0,1.72,"street","prologue","","","A Silver Oaks production","","",1.06,1.15,"street"],[1.72,4.16,"dawn","poster","TITAN","FORGE","The Mini Garbage Collector","","",1.05,1.12,""],[4.16,5.4,"street","silent","","","","","",1.04,1.18,"tower"],[5.4,6.64,"street","silent","","","","","",1.17,1.35,"street"],[6.64,8.8,"street","right","THE STREETS","","After dark","","",1.05,1.16,""],[8.8,10.04,"forge","silent","","","","","Concept artwork",1.05,1.17,""],[10.04,12.48,"forge","wide","THE","MACHINE","","","Concept animation",1.05,1.14,"drive"],[13.12,14.36,"forge","silent","","","","","Concept animation",1.08,1.18,"wheel"],[15,16.84,"street","right","APPROACH","","","","Concept animation",1.08,1.17,"drive"],[16.84,18.7,"litter","silent","","","","","Concept animation",1.05,1.18,"grip"],[18.7,20.56,"litter","target","GRIP.","LIFT.","","","Concept artwork",1.1,1.22,""],[20.56,23.96,"forge","right","COLLECT","","A new purpose","","Concept animation",1.05,1.14,"lift"],[23.96,25.2,"litter","silent","","","","","",1.08,1.24,"debris"],[25.2,27.36,"litter","split","EVERY","PIECE","Paper. Plastic.","street","",1.05,1.17,""],[27.36,30.48,"litter","right","SEE THE","WASTE","","","Concept artwork",1.08,1.19,""],[30.48,31.68,"street","silent","","","","","",1.13,1.24,"tower"],[31.68,35.4,"litter","target","TRACK THE","TARGET","","","Concept animation",1.08,1.22,"overhead"],[35.4,38.8,"dawn","wide","CLEAN THE","STREETS","One piece at a time","","",1.05,1.13,""],[38.8,39.72,"forge","silent","","","","","Concept animation",1.03,1.15,"wheel"],[40.36,42.52,"forge","target","VISION","FIRST.","","","Concept animation",1.06,1.19,"orbit"],[42.52,45.48,"forge","split","THINK","FASTER.","AI-assisted recognition","litter","Concept artwork",1.05,1.17,""],[45.48,47.28,"forge","silent","","","","","Concept animation",1.04,1.17,"overhead"],[47.28,49.32,"litter","right","GRIP.","LIFT.","","","Concept animation",1.05,1.14,"grip"],[49.32,51.48,"dawn","wide","NO WASTE","","The mission","","",1.05,1.14,"skyline"],[51.48,53.64,"litter","silent","","","","","",1.1,1.27,"debris"],[53.64,57.36,"litter","split","WASTE","IS REAL.","Paper / plastic / foil","dawn","Concept artwork",1.05,1.14,""],[57.36,59.05,"forge","silent","","","","","Concept animation",1.03,1.12,"lift"],[62,64.16,"street","right","OUR","STREETS","","","",1.05,1.14,"street"],[66.96,68.95,"forge","wide","BUILT TO","MOVE","","","Concept animation",1.04,1.11,"orbit"],[73.76,75.6,"forge","silent","","","","","Concept animation",1.05,1.13,"wheel"],[79.32,80.95,"forge","target","CONTROL","","","","Concept animation",1.07,1.13,"overhead"],[84.28,85.95,"street","wide","THE","JOURNEY","","","",1.08,1.17,"skyline"],[90.76,92.3,"dawn","silent","","","","","",1.05,1.14,""],[96.64,98.0,"street","silent","","","","","",1.07,1.17,"tower"],[103.12,105.2,"dawn","silent","","","","","Concept animation",1.05,1.15,"final"]];
   let filmIndex=-2,filmValues={};
   function filmSet(k,v){const val=Number(v).toFixed(3);if(filmValues[k]!==val){filmValues[k]=val;root.style.setProperty('--cine-'+k,val)}}
   function updateFeatureFilm(t){
@@ -829,12 +1064,13 @@ html[data-director=on] .tf-director-frame::before,html[data-director=on] .tf-dir
         filmTitle[0].textContent=cue[4];filmTitle[1].textContent=cue[5];filmTitle[1].parentElement.hidden=!cue[5];filmTitle[0].parentElement.hidden=!cue[4];
         filmCaption.textContent=cue[6];filmCaption.hidden=!cue[6];
         filmLabel.textContent=cue[8]||(cue[2]==='forge'?'Concept visualization':'');
-        if(cue[7]){const path='./assets/cinema-'+cue[7]+'.webp';if(filmSecondary.getAttribute('src')!==path)filmSecondary.src=path}
+        if(cue[7]){const path='./assets/ink-'+cue[7]+'.webp';if(filmSecondary.getAttribute('src')!==path)filmSecondary.src=path}
       }
     }
-    if(n<0)return;
+    if(n<0){window.tfGraphicCinema?.clear();return;}
     const cue=filmCues[n],duration=cue[1]-cue[0],progress=clamp((t-cue[0])/duration);
     const reveal=cue[3]==='silent'?1:ease((t-cue[0])/Math.min(.42,duration*.31));
+    window.tfGraphicCinema?.render(cue[11],t,progress);
     filmSet('reveal',reveal);filmSet('progress',ease(progress));
     filmSet('zoom',cue[9]+(cue[10]-cue[9])*ease(progress));
     filmSet('pan',(n%2===0?1:-1)*ease(progress)*1.9);
@@ -915,7 +1151,7 @@ html[data-director=on] .tf-director-frame::before,html[data-director=on] .tf-dir
     schedule();
   }
   function stop(){
-    autoWanted=false;mode='manual';root.dataset.director='manual';filmOverlay.classList.remove('live');filmIndex=-2;
+    autoWanted=false;mode='manual';root.dataset.director='manual';filmOverlay.classList.remove('live');window.tfGraphicCinema?.clear();filmIndex=-2;
     if(raf)cancelAnimationFrame(raf);raf=0;
     set('cut',0);set('end',0);set('move',0);set('intro',1);
     replay.hidden=!activeMotion();
@@ -951,5 +1187,6 @@ html[data-director=on] .tf-director-frame::before,html[data-director=on] .tf-dir
   if(autoWanted&&!a.paused&&a.readyState>=2)start();
   if(!autoWanted)stop();
 })();
+
 </script>
 </body></html>
