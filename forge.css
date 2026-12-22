@@ -71,3 +71,20 @@
 @keyframes cinema-appear{from{opacity:0;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
 @media(max-width:650px){.cinematic-hero .hero-media img{object-position:68% center}.cinematic-hero .hero-shade{background:linear-gradient(0deg,#100b0bf5 0%,#100b0ba8 32%,transparent 72%)}}
 @media(prefers-reduced-motion:reduce){.atmosphere{display:none}}
+/* Full-bleed opening film */
+.cinematic-hero .hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.cinematic-hero .hero-media img{z-index:-1}
+.cinematic-hero .hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#100b0bb0 0%,#100b0b40 32%,transparent 70%),linear-gradient(0deg,#100b0b99,transparent 24%,transparent 75%,#100b0b55)}
+.cinematic-hero{min-height:100svh}
+.cinematic-hero .hero-content h1{font-size:clamp(100px,17vw,255px);line-height:.75;text-shadow:0 3px 28px #13090755}
+.cinematic-hero .hero-content{transition:opacity .55s,transform .65s}
+.cinematic-hero[data-title="off"] .hero-content{opacity:0;transform:translateY(14px);pointer-events:none}
+.cinematic-hero:focus-within .hero-content,.cinematic-hero:hover .hero-content{opacity:1;transform:none;pointer-events:auto}
+.cinematic-hero .hero-credit{display:none}
+.cinematic-hero .hero-bottom{display:flex;gap:15px;align-items:center}
+.opening-toggle{background:#171414b3;border:1px solid #ffffff75;width:38px;height:38px;border-radius:50%;font-size:15px;color:#fff}
+.opening-progress{height:2px;background:#ffffff55;flex:1;position:relative}
+.opening-progress i{display:block;height:100%;width:0;background:#ff6348}
+.opening-time{font:12px ui-monospace,monospace;color:#eee}
+.cinematic-hero .scroll-link{font:600 10px ui-monospace,monospace;white-space:nowrap}
+@media(max-width:650px){.cinematic-hero .hero-content h1{font-size:24vw}.cinematic-hero .hero-media video{object-position:58% center}.cinematic-hero .hero-bottom{gap:9px}.cinematic-hero .scroll-link{font-size:8px}}
