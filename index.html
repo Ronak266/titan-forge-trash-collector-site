@@ -8,33 +8,23 @@
 <meta name="description" content="Meet Titan Forge, a student-built mobile litter collection prototype. Explore the machine, direct a cinematic field test, and drive its virtual counterpart.">
 <link rel="preload" href="./assets/forge-hero.webp" as="image">
 <link rel="preload" href="./assets/BebasNeue-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="./forge.css?v=city-cut">
+<link rel="stylesheet" href="./forge.css?v=animated-cut">
 <script type="importmap">{"imports":{"three":"./assets/three.module.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#mission">Skip to content</a>
 <header class="masthead"><a class="brand" href="#home" aria-label="Titan Forge home"><span class="brand-icon" aria-hidden="true">T<span>F</span></span><span>TITAN<strong>FORGE</strong><small>ROBOTICS / HYDERABAD</small></span></a><nav aria-label="Main navigation"><a href="#mission">Mission</a><a href="#model-stage">Machine</a><a href="#forge-drive">Drive</a><a href="#crew">Team</a></nav><button class="sound" type="button" id="sound" aria-pressed="false" aria-label="Play soundtrack"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="sound-text">Sound</span></button></header>
 <main>
-<section class="hero" id="home" aria-labelledby="hero-title">
+<section class="hero animated-cut" data-cut-scene="robot" id="home" aria-labelledby="hero-title">
  <div class="hero-media"><img src="./assets/forge-hero.webp" alt="Cinematic interpretation of the Titan Forge rover in a dark workshop" width="2048" height="1152" fetchpriority="high"><div class="hero-shade"></div><div class="hero-glow"></div></div>
  <div class="hero-grid">
   <div class="hero-content"><div class="eyebrow"><span class="signal"></span> The Titan Forge project</div><h1 id="hero-title"><span>THE STREET</span><span>MACHINE<span class="period">.</span></span></h1><p>Built by students. Engineered to take on litter, one street at a time.</p><div class="hero-actions"><a class="primary magnet" href="#field-test">Experience the machine <span aria-hidden="true">↗</span></a><a class="text-link" href="#forge-drive">Drive it yourself <span>→</span></a></div></div>
   <div class="hero-cross" aria-hidden="true"><span></span><span></span></div>
   <div class="hero-credit">Cinematic concept / Titan Forge prototype</div>
  </div>
- <div class="hero-bottom"><span><b>01</b> — THE PROJECT</span><a class="scroll-link" href="#mission">SCROLL TO EXPLORE <span>↓</span></a><span class="hero-designation">MOBILE COLLECTION SYSTEM</span></div>
+ <div class="hero-bottom"><span><b>01</b> — THE PROJECT</span><a class="scroll-link" href="#field-test">SCROLL TO EXPLORE <span>↓</span></a><span class="hero-designation">MOBILE COLLECTION SYSTEM</span></div>
 </section>
-<section class="city-sequence" id="city-sequence" aria-label="Animated Titan Forge city sequence">
- <div class="city-pin"><canvas id="city-canvas" aria-hidden="true"></canvas><div class="city-grain" aria-hidden="true"></div>
- <div class="city-meta"><span>TITAN FORGE / CITY STUDY</span><span>SCROLL TO DIRECT ↓</span></div>
- <div class="city-type"><span class="city-a">THE CITY</span><span class="city-b">IN MOTION</span><span class="city-c">CLEAN UP.</span></div>
- <div class="city-footer"><span>URBAN COLLECTION SYSTEM</span><span class="city-rule"></span><span>TF / HYDERABAD</span></div></div>
-</section>
-<section class="mission shell" id="mission" aria-labelledby="mission-title">
- <div class="section-line reveal"><span>THE CHALLENGE</span><span>HYDERABAD, INDIA</span></div>
- <div class="mission-layout"><h2 class="display reveal" id="mission-title">WASTE DOESN'T<br>MOVE ITSELF<span class="period">.</span></h2><div class="mission-copy reveal"><p class="lead">The next clean street starts with a small machine.</p><p>Our student-built project adapts a four-wheel robotics platform to pick up everyday litter. We are exploring how guided mobility, embedded electronics and a mechanical gripper can make collection easier.</p><a href="#field-test" class="text-link">See the concept in action <span>↘</span></a></div></div>
-</section>
-<section class="film" id="field-test" aria-labelledby="film-title">
+<section class="film animated-cut" data-cut-scene="city" id="field-test" aria-labelledby="film-title">
  <div class="film-pin">
    <video id="film-video" muted playsinline preload="auto" poster="./assets/forge-hero.webp" aria-label="AI-generated cinematic concept film of the rover approaching and picking up a bottle"><source src="./assets/kinetic-higgsfield.mp4" type="video/mp4"></video>
    <div class="film-shade"></div><div class="frame-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -42,6 +32,10 @@
    <div class="film-copy"><span class="film-chapter" id="film-kicker">01 / APPROACH</span><h2 id="film-title">SEEK<br>THE STREET<span class="period">.</span></h2><p id="film-desc">Four wheels carry the concept rover into the collection zone.</p></div>
    <div class="film-controls"><div class="film-steps" aria-label="Film chapters"><button type="button" data-step="0" class="active"><span>01</span> Approach</button><button type="button" data-step="1"><span>02</span> Align</button><button type="button" data-step="2"><span>03</span> Collect</button></div><div class="film-timeline"><span id="film-time">00:00</span><input type="range" id="film-scrub" min="0" max="1000" value="0" aria-label="Scrub the cinematic scene"><span>00:08</span></div><div class="film-caption"><span>SCROLL OR DRAG TO DIRECT THE SHOT</span><span>AI CONCEPT FOOTAGE — NOT A REAL FIELD TEST</span></div></div>
  </div>
+</section>
+<section class="mission shell" id="mission" aria-labelledby="mission-title">
+ <div class="section-line reveal"><span>THE CHALLENGE</span><span>HYDERABAD, INDIA</span></div>
+ <div class="mission-layout"><h2 class="display reveal" id="mission-title">WASTE DOESN'T<br>MOVE ITSELF<span class="period">.</span></h2><div class="mission-copy reveal"><p class="lead">The next clean street starts with a small machine.</p><p>Our student-built project adapts a four-wheel robotics platform to pick up everyday litter. We are exploring how guided mobility, embedded electronics and a mechanical gripper can make collection easier.</p><a href="#field-test" class="text-link">See the concept in action <span>↘</span></a></div></div>
 </section>
 <section class="hardware" id="machine" aria-labelledby="hardware-title">
  <div class="hardware-image"><img src="./assets/forge-macro.webp" alt="Higgsfield concept macro of the rover's electronics and mechanical assembly" width="1400" height="1050" loading="lazy"><div class="macro-inspect"><span>ENGINEERING STUDY</span><span>01 — MECHANICAL DETAIL</span></div><button class="hotspot spot1" data-part="brain" aria-label="Inspect the controller" type="button"><span>+</span></button><button class="hotspot spot2" data-part="chassis" aria-label="Inspect the chassis" type="button"><span>+</span></button><button class="hotspot spot3" data-part="arm" aria-label="Inspect the gripper concept" type="button"><span>+</span></button></div>
@@ -88,5 +82,5 @@
 <script src="./forge.js?v=street-machine" defer></script>
 <script src="./tf-drive-engine.js?v=street-machine" defer></script>
 <script type="module" src="./scene.js?v=street-machine"></script>
-<script src="./city-cut.js?v=city-cut" defer></script>
+<script src="./animated-cut.js?v=animated-cut" defer></script>
 </body></html>
